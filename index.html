@@ -24,6 +24,7 @@ background-image:radial-gradient(700px 340px at 50% -10%,rgba(37,211,102,.08),tr
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 h1{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:clamp(1.5rem,3.6vw,2.2rem);margin:10px 0 10px;letter-spacing:-.015em;line-height:1.4}
 .sub{color:var(--ink2);margin:0 0 34px;font-size:.98rem;font-weight:300;max-width:560px}
+.disclaim{display:flex;flex-direction:column;gap:2px;margin:-20px 0 30px;max-width:560px;color:var(--muted);font-size:.76rem;line-height:1.7;font-weight:300}
 .phone{max-width:400px;margin:0 auto;border:1px solid var(--line2);border-radius:16px;overflow:hidden;
 background:var(--panel);box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .ph{background:#0e1a17;border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:10px}
@@ -65,6 +66,7 @@ padding:13px 22px;border-radius:3px;text-decoration:none;margin-top:28px;font-si
   <div class="bar"><span class="mono">ديمو 01</span></div>
   <h1>نظام حجز العيادة</h1>
   <p class="sub">محادثة واحدة كاملة: رد، اختيار وقت، تسجيل الحجز، تذكير، وتأكيد.</p>
+  <p class="disclaim"><span>عرض توضيحي مرسوم: المحادثة أعلاه توضيح للشكل وليست رقماً حياً. التشغيل الفعلي يحتاج ربط رقم واتساب وتقويم حقيقيين.</span><span dir="ltr" lang="en">Illustrated demo: the conversation is an illustration, not a live number. Real use needs a WhatsApp number and a calendar connected.</span></p>
 
   <div class="phone">
     <div class="ph"><span class="av">ع</span><div><b>عيادة</b><span>متصل الآن</span></div></div>
@@ -87,9 +89,9 @@ padding:13px 22px;border-radius:3px;text-decoration:none;margin-top:28px;font-si
     <div class="f"><b>04</b>تذكير قبل الموعد وتأكيد</div>
   </div>
 
-  <p class="note"><b>ملاحظة صريحة:</b> واجهة واتساب في هذا العرض محاكاة توضيحية. التشغيل الفعلي يحتاج رقم واتساب أعمال رسمياً باسم العيادة. الحجز والجدول والتذكير هي الأجزاء التي تعمل فعلياً.</p>
+  <p class="note"><b>ملاحظة صريحة:</b> التشغيل الفعلي يحتاج رقم واتساب أعمال رسمياً باسم العيادة. الحجز والجدول والتذكير هي الأجزاء التي تعمل فعلياً.</p>
 
-  <a class="btn" href="https://wa.me/201125750922?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%AF%D9%8A%D9%85%D9%88%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2" target="_blank" rel="noopener">تواصل على واتساب ←</a>
+  <a class="btn" id="waBtn" href="https://wa.me/201125750922?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%AF%D9%8A%D9%85%D9%88%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2" target="_blank" rel="noopener">تواصل على واتساب ←</a>
 
   <div class="end"><b>تلقائي</b><span>·</span><span>talqaei.com</span><span>·</span><span>عرض توضيحي</span></div>
 </div>
@@ -107,6 +109,25 @@ padding:13px 22px;border-radius:3px;text-decoration:none;margin-top:28px;font-si
   }
   if(reduce){ nodes.forEach(function(n){n.classList.add('show')}); return; }
   setTimeout(step,450);
+})();
+</script>
+<script>
+(function(){
+  function fixWa(){
+    var a=document.getElementById('waBtn'); if(!a) return;
+    var ua=navigator.userAgent||'';
+    if(!/Android|iPhone|iPad|iPod|Windows Phone/i.test(ua)) return;
+    try{
+      var u=new URL(a.getAttribute('href'),location.href);
+      var phone=(u.pathname||'').replace(/[^0-9]/g,'');
+      var text=u.searchParams.get('text')||'';
+      if(!phone) return;
+      a.setAttribute('href','whatsapp://send?phone='+phone+'&text='+encodeURIComponent(text));
+      a.removeAttribute('target');
+    }catch(e){}
+  }
+  window.fixWa=fixWa;
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fixWa); else fixWa();
 })();
 </script>
 </body>
