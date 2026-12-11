@@ -315,11 +315,18 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       jump:'+24 hours · time compressed', now:'now', services:['Teeth cleaning','Filling','General check-up'],
       times:['11:30 AM','4:00 PM','6:30 PM'], otherTimes:['4:00 PM','6:30 PM']}
   };
-  var QS=new URLSearchParams(location.search);
-  var NAMED=(function(v){
-    v=String(v||'').replace(/[\u0000-\u001F\u007F]/g,' ').replace(/\s+/g,' ').trim();
+  var NAMED=(function(){
+    var m=/[?&]clinic=([^&#]*)/.exec(location.search);
+    var v=m?m[1]:'';
+    function dec(t){ try{ return decodeURIComponent(t); }catch(e){ return t; } }
+    var plusEnc=/%2B/i.test(v);
+    v=dec(v);
+    if(/%[0-9A-Fa-f]{2}/.test(v)) v=dec(v);   /* a link that was encoded twice still reads right */
+    if(!plusEnc) v=v.replace(/\+/g,' ');     /* '+' is a space unless the link meant a real plus */
+    v=v.replace(/^(%20)+/i,'').replace(/(%20)+$/i,'');
+    v=String(v).replace(/[\u0000-\u001F\u007F]/g,' ').replace(/\s+/g,' ').trim();
     return v?v.slice(0,60):'';
-  })(QS.get('clinic'));
+  })();
   var prepEl=document.getElementById('prep'), prepLbl=document.getElementById('prepLbl'), prepName=document.getElementById('prepName');
   function greetText(){ return NAMED ? fmt(t.greetNamed,{c:esc(NAMED)}) : t.greet; }
   function disclaimText(){ return NAMED ? t.disclaimNamed : t.disclaim1; }
