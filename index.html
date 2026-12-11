@@ -43,6 +43,11 @@ h1{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:clamp(1.45rem,3.2v
 .live{margin-inline-start:auto;display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#79b894}
 .live i{width:6px;height:6px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pulse 2.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 7px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.depts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.depts button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:.66rem;line-height:1.2;cursor:pointer;transition:border-color .2s,color .2s}
+.depts button i{font-style:normal;font-size:1rem}
+.depts button:hover{border-color:var(--acc);color:var(--ink)}
+@media(max-width:720px){.depts{grid-template-columns:repeat(3,1fr);gap:5px;padding:8px}}
 .chat{height:520px;overflow-y:auto;padding:16px 14px 10px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
 .chat::-webkit-scrollbar{width:6px}
 .chat::-webkit-scrollbar-thumb{background:#1d2733;border-radius:3px}
@@ -151,6 +156,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
         </div>
         <div class="live"><i></i><span data-i18n="live">يعمل</span></div>
       </div>
+      <div class="depts" id="depts"></div>
       <div class="chat" id="chat" aria-live="polite"></div>
       <div class="typing" id="typing"><i></i><i></i><i></i></div>
       <div class="chips" id="chips"></div>
@@ -189,6 +195,21 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       typing=document.getElementById('typing'), langBtn=document.getElementById('langBtn');
 
   /* ---------- one sample clinic, one set of facts, both languages ---------- */
+
+  var DEPTS=[
+    {k:'dental', ic:'🦷', ar:'أسنان', en:'Dentistry', kw:['اسنان','سن','ضرس','تقويم','حشو','تنظيف','tooth','teeth','dental','braces']},
+    {k:'skin',svc:[['كشف جلدية','dermatology consultation',150],['تنظيف بشرة','skin cleansing',300],['جلسة ليزر','laser session',600]],   ic:'✨', ar:'جلدية', en:'Dermatology', kw:['جلد','بشره','طفح','حكه','حبوب','شعر','تساقط','skin','rash','acne','hair']},
+    {k:'peds',svc:[['كشف أطفال','pediatric consultation',120],['تطعيم','vaccination',80],['متابعة نمو','growth follow-up',100]],   ic:'🧸', ar:'أطفال', en:'Pediatrics', kw:['اطفال','طفل','ابني','بنتي','رضيع','حراره','تطعيم','child','kid','baby','fever']},
+    {k:'obgyn',svc:[['كشف نساء','OB-GYN consultation',200],['سونار','ultrasound',250],['متابعة حمل','pregnancy follow-up',180]],  ic:'🤰', ar:'نساء وولادة', en:'OB-GYN', kw:['نساء','ولاده','حمل','دوره','pregnancy','gynecology']},
+    {k:'internal',svc:[['كشف باطنة','internal consultation',150],['تحاليل','lab work',200],['متابعة سكر','diabetes follow-up',120]],ic:'🩺', ar:'باطنة', en:'Internal medicine', kw:['باطنه','سكر','ضغط','معده','بطن','تعب','stomach','diabetes','pressure']},
+    {k:'ortho',svc:[['كشف عظام','orthopedic consultation',180],['أشعة','X-ray',150],['جلسة علاج طبيعي','physiotherapy session',200]],  ic:'🦴', ar:'عظام', en:'Orthopedics', kw:['عظام','ظهر','ركبه','كتف','كسر','مفصل','back','knee','fracture','bone']},
+    {k:'ent',svc:[['كشف أنف وأذن','ENT consultation',160],['تنظيف أذن','ear cleaning',120],['منظار','endoscopy',300]],    ic:'👂', ar:'أنف وأذن وحنجرة', en:'ENT', kw:['اذن','انف','حلق','زكام','جيوب','ear','nose','throat','sinus']},
+    {k:'eye',svc:[['كشف عيون','eye consultation',150],['قياس نظر','vision test',80],['فحص شبكية','retina check',250]],    ic:'👁️', ar:'عيون', en:'Ophthalmology', kw:['عين','عيون','نظر','رؤيه','eye','eyes','vision']},
+    {k:'cardio',svc:[['كشف قلب','cardiology consultation',250],['تخطيط قلب','ECG',150],['إيكو','echocardiogram',300]], ic:'❤️', ar:'قلب', en:'Cardiology', kw:['قلب','صدر','نبض','ضربات','heart','chest','palpitations']},
+    {k:'uro',svc:[['كشف مسالك','urology consultation',180],['سونار مسالك','urinary ultrasound',200],['تحليل بول','urine test',60]],    ic:'💧', ar:'مسالك', en:'Urology', kw:['مسالك','بول','كلي','حصوه','urine','kidney','urology']},
+    {k:'nutri',svc:[['استشارة تغذية','nutrition consultation',150],['خطة غذائية','meal plan',250],['متابعة','follow-up',100]],  ic:'🥗', ar:'تغذية', en:'Nutrition', kw:['تغذيه','وزن','دايت','سمنه','نحافه','diet','weight','nutrition']},
+    {k:'psych',svc:[['جلسة نفسية','therapy session',300],['استشارة أولى','first consultation',200],['متابعة','follow-up',250]],  ic:'🧠', ar:'صحة نفسية', en:'Mental health', kw:['نفسي','قلق','اكتئاب','توتر','نوم','anxiety','depression','stress']}
+  ];
   var CLINIC={
     name:{ar:'عيادة سدرة',en:'Sedra Clinic'},
     phone:'011 234 5678',
@@ -214,33 +235,43 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     emergency:{ar:'إذا فيه نزيف أو ألم شديد أو تورم، اتصل بالعيادة فوراً على 011 234 5678. وإذا كان الأمر خطراً، الهلال الأحمر 997.',
                en:'For bleeding, severe pain or swelling, call the clinic now on 011 234 5678. If it is an emergency, the Red Crescent is 997.'},
     doctors:[
-      {keys:['سارة','sara','العتيبي','otaibi'], specKey:'dental', daysIdx:[0,1,2,3,4],
+      {keys:['سارة','sara','العتيبي','otaibi'], specKey:'dental', dept:'dental', daysIdx:[0,1,2,3,4],
        spec:{ar:'أسنان عام',en:'general dentistry'},
        ar:{name:'د. سارة العتيبي',line:'د. سارة العتيبي، أسنان عام. دوامها الأحد إلى الخميس، من 10:00 ص إلى 6:00 م. تحب أحجز لك عندها؟'},
        en:{name:'Dr. Sara Al-Otaibi',line:'Dr. Sara Al-Otaibi, general dentistry. She is in Sunday to Thursday, 10am to 6pm. Shall I book you with her?'}},
-      {keys:['خالد','khaled','الحربي','harbi'], specKey:'ortho', daysIdx:[1,3],
+      {keys:['خالد','khaled','الحربي','harbi'], specKey:'ortho', dept:'dental', daysIdx:[1,3],
        spec:{ar:'تقويم الأسنان',en:'orthodontics'},
        ar:{name:'د. خالد الحربي',line:'د. خالد الحربي، تقويم الأسنان. دوامه الاثنين والأربعاء، من 4:00 م إلى 9:00 م. تحب أحجز لك عنده؟'},
        en:{name:'Dr. Khaled Al-Harbi',line:'Dr. Khaled Al-Harbi, orthodontics. He is in Monday and Wednesday, 4pm to 9pm. Shall I book you with him?'}},
-      {keys:['منى','mona','الشهري','shehri'], specKey:'skin', daysIdx:[6,2],
+      {keys:['منى','mona','الشهري','shehri'], specKey:'skin', dept:'skin', daysIdx:[6,2],
        spec:{ar:'جلدية وتجميل',en:'dermatology and aesthetics'},
        ar:{name:'د. منى الشهري',line:'د. منى الشهري، جلدية وتجميل. دوامها السبت والثلاثاء، من 12:00 م إلى 7:00 م. تحب أحجز لك عندها؟'},
        en:{name:'Dr. Mona Al-Shehri',line:'Dr. Mona Al-Shehri, dermatology and aesthetics. She is in Saturday and Tuesday, 12pm to 7pm. Shall I book you with her?'}},
-      {keys:['عبدالله','abdullah','القحطاني','qahtani'], specKey:'peds', daysIdx:[0,1,2,3,4],
+      {keys:['عبدالله','abdullah','القحطاني','qahtani'], specKey:'peds', dept:'peds', daysIdx:[0,1,2,3,4],
        spec:{ar:'أطفال',en:'pediatrics'},
        ar:{name:'د. عبدالله القحطاني',line:'د. عبدالله القحطاني، أطفال. دوامه الأحد إلى الخميس، من 9:00 ص إلى 2:00 م. تحب أحجز لك عنده؟'},
        en:{name:'Dr. Abdullah Al-Qahtani',line:'Dr. Abdullah Al-Qahtani, pediatrics. He is in Sunday to Thursday, 9am to 2pm. Shall I book you with him?'}}
     ],
     services:[
-      {ar:'كشف عام',en:'general check-up',price:100,keys:['كشف','فحص','check','consult']},
-      {ar:'تنظيف الأسنان',en:'teeth cleaning',price:250,keys:['تنظيف','cleaning','clean']},
-      {ar:'حشوة',en:'filling',price:350,keys:['حشوة','حشو','filling']},
-      {ar:'خلع سن',en:'extraction',price:400,keys:['خلع','extraction','pull']},
-      {ar:'تبييض',en:'whitening',price:900,keys:['تبييض','whitening']},
-      {ar:'استشارة تقويم',en:'orthodontic consultation',price:150,keys:['تقويم','orthodont']},
-      {ar:'جلسة جلدية',en:'dermatology session',price:300,keys:['جلدية','بشرة','skin','derma']}
+      {dept:'dental',ar:'كشف عام',en:'general check-up',price:100,keys:['كشف','فحص','check','consult']},
+      {dept:'dental',ar:'تنظيف الأسنان',en:'teeth cleaning',price:250,keys:['تنظيف','cleaning','clean']},
+      {dept:'dental',ar:'حشوة',en:'filling',price:350,keys:['حشوة','حشو','filling']},
+      {dept:'dental',ar:'خلع سن',en:'extraction',price:400,keys:['خلع','extraction','pull']},
+      {dept:'dental',ar:'تبييض',en:'whitening',price:900,keys:['تبييض','whitening']},
+      {dept:'dental',ar:'استشارة تقويم',en:'orthodontic consultation',price:150,keys:['تقويم','orthodont']},
+      {dept:'skin',ar:'جلسة جلدية',en:'dermatology session',price:300,keys:['جلدية','بشرة','skin','derma']}
     ]
   };
+
+  DEPTS.forEach(function(d){
+    if(!d.svc) return;
+    d.svc.forEach(function(row){
+      CLINIC.services.push({dept:d.k, ar:row[0], en:row[1], price:row[2], keys:[row[0], row[1]]});
+    });
+  });
+  function deptByKey(k){ for(var i=0;i<DEPTS.length;i++){ if(DEPTS[i].k===k) return DEPTS[i]; } return null; }
+  function deptName(k){ var d=deptByKey(k); return d?d[L]:''; }
+  function deptServices(k){ return CLINIC.services.filter(function(sv){return sv.dept===k;}); }
 
   var T={
     ar:{h1:'نظام الحجز، يشتغل أمامك',
@@ -272,7 +303,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       unavailable:'ما عندي {t} غداً. المتاح {slots}. أي وقت يناسبك؟',
       takenSlot:'{t} محجوز. المتاح {slots}.',
       noSlots:'ما فيه أوقات فاضية غداً. تحب أحجز لك أول موعد بعده؟',
-      okNo:'تمام. تحب أساعدك في شيء ثاني؟', bookOffer:'تحب أحجز لك عند {d}؟', tomorrowOk:'تمام، بكرة. أي وقت يناسبك؟',
+      okNo:'تمام. تحب أساعدك في شيء ثاني؟', deptIntro:'قسم {d}. الخدمات والأسعار: {list}. اختر الخدمة لتحجز.', deptPick:'أي قسم يناسبك؟', bookOffer:'تحب أحجز لك عند {d}؟', tomorrowOk:'تمام، بكرة. أي وقت يناسبك؟',
       offer:'أقدر أحجز لك الحين إذا تحب.', notThatDay:'{d} ما يداوم {day}. أقرب يوم له {next}.', thatDay:'{d} يداوم {day}، من {h}.',
       beatCancel:'أُلغي الحجز', beatCancelB:'الصف اختفى من الجدول.',
       beatBook:'كُتب الحجز في الجدول', beatBookB:'صف جديد ظهر في الجدول، دون أن يكتبه أحد.',
@@ -312,7 +343,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       unavailable:'I do not have {t} tomorrow. I have {slots}. Which suits you?',
       takenSlot:'{t} is taken. I have {slots}.',
       noSlots:'Nothing free tomorrow. Shall I book you the first opening after that?',
-      okNo:'Fine. Anything else I can help with?', bookOffer:'Shall I book you with {d}?', tomorrowOk:'Tomorrow it is. Which time suits you?',
+      okNo:'Fine. Anything else I can help with?', deptIntro:'{d}. Services and prices: {list}. Pick a service to book.', deptPick:'Which department do you need?', bookOffer:'Shall I book you with {d}?', tomorrowOk:'Tomorrow it is. Which time suits you?',
       offer:'I can book you now if you like.', notThatDay:'{d} is not in on {day}. The nearest day is {next}.', thatDay:'{d} is in on {day}, {h}.',
       beatCancel:'Booking cancelled', beatCancelB:'The row is gone from the sheet.',
       beatBook:'Booking written to the sheet', beatBookB:'A new row appeared in the sheet, with nobody typing it.',
@@ -478,9 +509,47 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     return null;
   }
   function hasAny(x,list){ for(var i=0;i<list.length;i++){ if(x.indexOf(norm2(list[i]))>-1) return true; } return false; }
+  var deptsEl=document.getElementById('depts');
+  function renderDepts(){
+    if(!deptsEl) return;
+    deptsEl.innerHTML='';
+    DEPTS.forEach(function(d){
+      var b=document.createElement('button');
+      b.type='button';
+      var i=document.createElement('i'); i.textContent=d.ic;
+      var sp=document.createElement('span'); sp.textContent=d[L];
+      b.appendChild(i); b.appendChild(sp);
+      b.addEventListener('click',function(){ showDept(d.k); });
+      deptsEl.appendChild(b);
+    });
+  }
+  function showDept(k){
+    var d=deptByKey(k); if(!d) return;
+    var svcs=deptServices(k);
+    var list=svcs.map(function(sv){return sv[L]+' '+money(sv.price);}).join(L==='ar'?'، ':', ');
+    pending=null; changing=false;
+    bot(fmt(t.deptIntro,{d:d[L],list:list}));
+    setTimeout(function(){ setChips(svcs.map(function(sv){return sv[L];})); },700);
+  }
   function C(k){return CLINIC[k][L];}
   function money(n){return L==='ar' ? n+' ريال' : n+' SAR';}
   function cap(v){return v.charAt(0).toUpperCase()+v.slice(1);}
+  function svcFind(x){
+    var best=null, bestLen=0, i, j;
+    for(i=0;i<CLINIC.services.length;i++){
+      var sv=CLINIC.services[i], names=[sv.ar, sv.en];
+      for(j=0;j<names.length;j++){
+        var n=norm2(names[j]);
+        if(n&&x.indexOf(n)>-1&&n.length>bestLen){ best=sv; bestLen=n.length; }
+      }
+    }
+    if(best) return best;
+    for(i=0;i<CLINIC.services.length;i++){
+      var sv2=CLINIC.services[i];
+      for(j=0;j<sv2.keys.length;j++){ if(x.indexOf(norm2(sv2.keys[j]))>-1) return sv2; }
+    }
+    return null;
+  }
   function read(x){
     var e={doctor:null,service:null,insurer:null,day:null,time:null};
     var i,j;
@@ -502,10 +571,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
         }
       }
     }
-    for(i=0;i<CLINIC.services.length;i++){
-      var sv=CLINIC.services[i];
-      if(x.indexOf(norm2(sv.ar))>-1||x.indexOf(norm2(sv.en))>-1||hasAny(x,sv.keys)){ e.service=sv; break; }
-    }
+    e.service=svcFind(x);
     for(i=0;i<INSURERS.length;i++){ if(hasAny(x,INSURERS[i].k)){ e.insurer=INSURERS[i]; break; } }
     e.day=dayFind(x);
     var tm=x.match(/(\d{1,2})(?::(\d{2}))?\s*(ص|م|am|pm)/);
@@ -673,7 +739,14 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     /* a doctor, named or by specialty */
     var doctorWord=has(/دكتور|دكتوره|طبيب|doctor|\bdr\b/);
     var priceAboutService=e.docBySpec&&!e.docByName&&wantPrice&&e.service&&!doctorWord;
-    if(e.doctor&&!priceAboutService){
+    var deptHit=null;
+    for(var di=0;di<DEPTS.length;di++){ if(hasAny(x,DEPTS[di].kw)){ deptHit=DEPTS[di]; break; } }
+    if(deptHit&&!doctorWord&&!e.service&&!wantBook&&!wantPrice){
+      var dsv=deptServices(deptHit.k);
+      var dl=dsv.map(function(sv){return sv[L]+' '+money(sv.price);}).join(L==='ar'?'، ':', ');
+      return {reply:fmt(t.deptIntro,{d:deptHit[L],list:dl}), chips:dsv.map(function(sv){return sv[L];})};
+    }
+    if(e.doctor&&!priceAboutService&&!(e.service&&!doctorWord)){
       var d=e.doctor;
       if(wantBook){
         service=d.spec[L]; stage='time'; pending={type:'time'};
@@ -688,6 +761,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     }
 
     if(e.service&&wantPrice) return {reply:svcPrice(e.service)};
+    if(e.service){ service=e.service[L]; stage='time'; pending={type:'time'}; return {reply:askTimeMsg(), chips:freeSlots(), mode:'time'}; }
     if(e.service&&wantBook){ service=e.service[L]; stage='time'; pending={type:'time'}; return {reply:askTimeMsg(), chips:freeSlots(), mode:'time'}; }
     if(e.insurer){
       var okList=INSURERS.map(function(v){return v[L];}).join(L==='ar'?' و':', ');
@@ -801,6 +875,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       sheet.appendChild(emptyEl);
     } else if(emptyEl){ emptyEl.textContent=t.empty; }
     setChips(t.chips);
+    renderDepts();
     var hd=sheet.querySelector('.row.hd');
     if(hd) hd.innerHTML='<span>'+t.colTime+'</span><span>'+t.colService+'</span><span>'+t.colStatus+'</span>';
   }
@@ -820,6 +895,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
 
   buildSlots();
   applyLang();
+  renderDepts();
   seedRows();
   bubble(greetText()+'<small>'+stamp()+'</small>','in');
   function play(list,opts){
