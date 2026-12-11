@@ -659,6 +659,8 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       if(pending.type==='time') return {reply:t.askTime, chips:t.times, mode:'time'};
       if(pending.type==='doctor-book') return {reply:fmt(t.bookOffer,{d:pending.doctor[L].name}), chips:[t.chips[2]]};
     }
+    if(isNo) return {reply:t.okNo};
+    if(isYes) return {reply:t.askService, chips:t.services, mode:'service'};
     return {reply:t.fallback, chips:[t.chips[2]]};
   }
 
