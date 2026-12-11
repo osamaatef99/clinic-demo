@@ -146,7 +146,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   <div class="grid">
     <section class="card chat-card">
       <div class="chat-h">
-        <div class="av">ع</div>
+        <div class="av" id="av">ع</div>
         <div>
           <b data-i18n="clinicName">العيادة</b>
           <span data-i18n="clinicStatus">رقم توضيحي</span>
@@ -250,7 +250,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       sub:'اكتب رسالة كما لو كنت مريضاً. شاهد الرد، والحجز وهو يُكتب في الجدول، والتذكير وهو ينطلق.',
       disclaim1:'عرض توضيحي: الردود جاهزة مسبقاً، وليست رقماً حياً. التشغيل الفعلي يحتاج ربط رقم واتساب وتقويم حقيقيين.',
       disclaim2:'Illustrated demo: replies are pre-written, not a live number. Real use needs a WhatsApp number and a calendar connected.',
-      clinicName:'عيادة سدرة', clinicStatus:'رقم توضيحي', live:'يعمل', placeholder:'اكتب رسالتك…', send:'إرسال',
+      clinicName:'عيادة سدرة', clinicStatus:'رقم توضيحي', namedTag:'نموذج توضيحي · الأطباء والأسعار أمثلة', docTitle:'نموذج حجز', live:'يعمل', placeholder:'اكتب رسالتك…', send:'إرسال',
       sheetTitle:'الجدول المشترك', sheetTag:'عرض توضيحي', sheetTag2:'عرض توضيحي', mbeatTitle:'وصل إلى الجدول',
       colTime:'الوقت', colService:'الخدمة', colStatus:'الحالة', empty:'لا حجوزات بعد. اكتب رسالة في المحادثة.', endTag:'عرض توضيحي',
       langLabel:'EN', dir:'rtl',
@@ -284,7 +284,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       sub:'Type a message as if you were a patient. See the reply, the booking landing in the sheet, and the reminder firing.',
       disclaim1:'Illustrated demo: replies are pre-written, not a live number. Real use needs a WhatsApp number and a calendar connected.',
       disclaim2:'Illustrated demo: replies are pre-written, not a live number. Real use needs a WhatsApp number and a calendar connected.',
-      clinicName:'Sedra Clinic', clinicStatus:'Illustrative number', live:'live', placeholder:'Type your message…', send:'Send',
+      clinicName:'Sedra Clinic', clinicStatus:'Illustrative number', namedTag:'illustrative model · doctors and prices are examples', docTitle:'booking model', live:'live', placeholder:'Type your message…', send:'Send',
       sheetTitle:'Shared sheet', sheetTag:'Illustrated demo', sheetTag2:'Illustrated demo', mbeatTitle:'It reached the sheet',
       colTime:'Time', colService:'Service', colStatus:'Status', empty:'No bookings yet. Type a message in the chat.', endTag:'Illustrated demo',
       langLabel:'عربي', dir:'ltr',
@@ -628,6 +628,15 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     [].forEach.call(document.querySelectorAll('[data-i18n]'),function(el){var k=el.getAttribute('data-i18n'); if(t[k]) el.textContent=t[k];});
     [].forEach.call(document.querySelectorAll('[data-i18n-ph]'),function(el){var k=el.getAttribute('data-i18n-ph'); if(t[k]) el.placeholder=t[k];});
     langBtn.textContent=t.langLabel;
+    if(NAMED){
+      var hn=document.querySelector('[data-i18n="clinicName"]');
+      var hs=document.querySelector('[data-i18n="clinicStatus"]');
+      var av=document.getElementById('av');
+      if(hn) hn.textContent=NAMED;
+      if(hs) hs.textContent=t.namedTag;
+      if(av) av.textContent=NAMED.trim().charAt(0);
+      document.title=NAMED+' · '+t.docTitle;
+    }
     if(NAMED && prepEl){
       prepEl.hidden=false;
       prepLbl.textContent=t.prepared;
