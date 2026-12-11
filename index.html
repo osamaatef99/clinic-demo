@@ -279,7 +279,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       beatRemind:'انطلق التذكير', beatRemindB:'قبل الموعد بـ24 ساعة، على نفس رقم المحادثة.',
       beatConfirm:'أكّد المريض', beatConfirmB:'الحالة تغيّرت في الجدول تلقائياً.',
       jump:'بعد 24 ساعة · تسريع', now:'الآن', services:['تنظيف الأسنان','حشوة','كشف عام'],
-      times:['11:30 ص','4:00 م','6:30 م'], otherTimes:['4:00 م','6:30 م']},
+      times:['11:30 ص','1:00 م','4:00 م','5:00 م','6:00 م'], otherTimes:['4:00 م','5:00 م','6:00 م']},
     en:{h1:'Watch the booking system work',
       sub:'Type a message as if you were a patient. See the reply, the booking landing in the sheet, and the reminder firing.',
       disclaim1:'Illustrated demo: replies are pre-written, not a live number. Real use needs a WhatsApp number and a calendar connected.',
@@ -316,7 +316,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       beatRemind:'Reminder fired', beatRemindB:'24 hours before the appointment, on the same conversation.',
       beatConfirm:'Patient confirmed', beatConfirmB:'The status changed in the sheet on its own.',
       jump:'+24 hours · time compressed', now:'now', services:['Teeth cleaning','Filling','General check-up'],
-      times:['11:30 AM','4:00 PM','6:30 PM'], otherTimes:['4:00 PM','6:30 PM']}
+      times:['11:30 AM','1:00 PM','4:00 PM','5:00 PM','6:00 PM'], otherTimes:['4:00 PM','5:00 PM','6:00 PM']}
   };
   var NAMED=(function(){
     var m=/[?&]clinic=([^&#]*)/.exec(location.search);
@@ -376,7 +376,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     r.className='row new';
     r.innerHTML='<span class="t">'+tm+'</span><span>'+svc+'</span><span class="st b">'+t.st_booked+'</span>';
     sheet.appendChild(r);
-    sheetM.innerHTML='<div class="row hd"><span>'+t.colTime+'</span><span>'+t.colService+'</span><span>'+t.colStatus+'</span></div>';
+    if(!sheetM.querySelector('.row.hd')) sheetM.innerHTML='<div class="row hd"><span>'+t.colTime+'</span><span>'+t.colService+'</span><span>'+t.colStatus+'</span></div>';
     var r2=r.cloneNode(true);
     sheetM.appendChild(r2);
     mbeat.classList.add('on');
