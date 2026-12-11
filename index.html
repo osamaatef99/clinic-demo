@@ -270,6 +270,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       noBooking:'ما فيه حجز بعد. اكتب «أبغى موعد» ونبدأ.',
       cancelled:'تم إلغاء موعدك {t}. لو تحب وقتاً ثانياً، اكتب «أبغى موعد».',
       unavailable:'ما عندي {t} غداً. المتاح 11:30 ص، أو 4:00 م، أو 6:30 م. أي وقت يناسبك؟',
+      okNo:'تمام. تحب أساعدك في شيء ثاني؟', bookOffer:'تحب أحجز لك عند {d}؟', tomorrowOk:'تمام، بكرة. أي وقت يناسبك؟',
       offer:'أقدر أحجز لك الحين إذا تحب.', notThatDay:'{d} ما يداوم {day}. أقرب يوم له {next}.', thatDay:'{d} يداوم {day}، من {h}.',
       beatCancel:'أُلغي الحجز', beatCancelB:'الصف اختفى من الجدول.',
       beatBook:'كُتب الحجز في الجدول', beatBookB:'صف جديد ظهر في الجدول، دون أن يكتبه أحد.',
@@ -304,6 +305,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       noBooking:'Nothing booked yet. Type "book me" and we start.',
       cancelled:'Your {t} appointment is cancelled. If you want another time, type "book me".',
       unavailable:'I do not have {t} tomorrow. I have 11:30 AM, 4:00 PM or 6:30 PM. Which suits you?',
+      okNo:'Fine. Anything else I can help with?', bookOffer:'Shall I book you with {d}?', tomorrowOk:'Tomorrow it is. Which time suits you?',
       offer:'I can book you now if you like.', notThatDay:'{d} is not in on {day}. The nearest day is {next}.', thatDay:'{d} is in on {day}, {h}.',
       beatCancel:'Booking cancelled', beatCancelB:'The row is gone from the sheet.',
       beatBook:'Booking written to the sheet', beatBookB:'A new row appeared in the sheet, with nobody typing it.',
@@ -327,7 +329,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   function greetText(){ return NAMED ? fmt(t.greetNamed,{c:esc(NAMED)}) : t.greet; }
   function disclaimText(){ return NAMED ? t.disclaimNamed : t.disclaim1; }
 
-  var L='ar', t=T.ar, stage='idle', service=null, time=null, rowIdx=-1, reminded=false, docPick=null, lastReply=null, pendingTime=null;
+  var L='ar', t=T.ar, stage='idle', service=null, time=null, rowIdx=-1, reminded=false, docPick=null, lastReply=null, pendingTime=null, pending=null;
 
   function $(s,r){return (r||document).querySelector(s);}
   function scroll(){chat.scrollTop=chat.scrollHeight;}
@@ -529,7 +531,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     if(bare&&stage==='time'){
       var n=parseInt(bare[1],10);
       if(n>=1&&n<=slots.length) return {label:slots[n-1].label};
-      return null;
+      if(n>=4&&n<=9) return {label:n+':00', pretty:n+':00 م', other:true};
     }
     if(!/\d/.test(x)&&!/ونص|ونصف/.test(x)) return null;
     var half=/ونص|ونصف|و نص/.test(x);
@@ -548,7 +550,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     return {label:hh+':'+(mi<10?'0':'')+mi+(explicit?' '+ap:''), other:true};
   }
   function bookAt(lbl){
-    time=lbl; addRow(lbl,service||t.services[0]); stage='booked';
+    pending=null; time=lbl; addRow(lbl,service||t.services[0]); stage='booked';
     beat('01',t.beatBook,t.beatBookB,true);
     return {reply:fmt(t.booked,{s:service||t.services[0],t:lbl}), mode:'booked'};
   }
@@ -561,14 +563,29 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     var wantHours=has(/دوام|مواعيد|متي|امتي|ساعات|وقت العمل|hours|open|closing|close|schedule/);
     var wantAvail=has(/موجود|متاح|اليوم|بكره|بكره|available|in today|working today|دوامه|دوامها/);
 
+    var isYes=/^(ايوه|ايوا|ايه|تمام|تم|يلا|يلاه|اوك|اوكي|اوكيه|ok|okay|yes|yep|اكيد|موافق|ابشر)$/.test(x);
+    var isNo=/^(لا|لاء|بعدين|مو الحين|مب الحين|no|nope|later|not now)$/.test(x);
+    if(pending){
+      if(pending.type==='doctor-book'){
+        if(isYes||x==='1'){ var dd=pending.doctor; pending={type:'time'}; service=dd.spec[L]; stage='time';
+          return {reply:fmt(t.askTimeDoc,{d:dd[L].name}), chips:t.times, mode:'time'}; }
+        if(isNo){ pending=null; return {reply:t.okNo}; }
+      }
+      if(pending.type==='time'){
+        if(isNo){ pending=null; stage='idle'; return {reply:t.okNo}; }
+        if(has(/بكره|غدا|tomorrow/)) return {reply:t.tomorrowOk, chips:t.times, mode:'time'};
+        if(isYes) return {reply:t.askTime, chips:t.times, mode:'time'};
+      }
+    }
+
     if(/^1$/.test(x)||has(/^(تاكيد|اكد|confirm|yes)$/)){
       if(rowIdx<0) return {reply:t.noBooking};
-      setStatus('st_confirmed','c'); beat('✓',t.beatConfirm,t.beatConfirmB,true);
+      pending=null; setStatus('st_confirmed','c'); beat('✓',t.beatConfirm,t.beatConfirmB,true);
       return {reply:t.confirmed};
     }
     if(has(/طارئ|طوارئ|نزيف|وجع|تورم|اسعاف|(^|\s)الم(\s|$)|الم شديد|emergency|bleeding|swelling|severe pain/)) return {reply:C('emergency')};
     if(has(/الغاء|الغي|الغوا|cancel/)){
-      if(rowIdx>=0) return {reply:fmt(t.cancelled,{t:time}), mode:'cancelled'};
+      if(rowIdx>=0){ pending=null; return {reply:fmt(t.cancelled,{t:time}), mode:'cancelled'}; }
       return {reply:C('cancel'), chips:[t.chips[2]]};
     }
     if(has(/تاجيل|غيير|غير|اغير|reschedule|change|move|another time/)){
@@ -583,18 +600,19 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     if(e.doctor&&!priceAboutService){
       var d=e.doctor;
       if(wantBook){
-        service=d.spec[L]; stage='time';
+        service=d.spec[L]; stage='time'; pending={type:'time'};
         return {reply:fmt(t.askTimeDoc,{d:d[L].name}), chips:t.times, mode:'time'};
       }
       var bits=[];
       if(e.day||wantAvail||wantHours) bits.push(avail(d,e.day));
       else bits.push(docLine(d));
       if(e.service&&wantPrice) bits.push(svcPrice(e.service));
+      pending={type:'doctor-book', doctor:d};
       return {reply:bits.join(' '), chips:[t.chips[2]]};
     }
 
     if(e.service&&wantPrice) return {reply:svcPrice(e.service)};
-    if(e.service&&wantBook){ service=e.service[L]; stage='time'; return {reply:t.askTime, chips:t.times, mode:'time'}; }
+    if(e.service&&wantBook){ service=e.service[L]; stage='time'; pending={type:'time'}; return {reply:t.askTime, chips:t.times, mode:'time'}; }
     if(e.insurer){
       var okList=INSURERS.map(function(v){return v[L];}).join(L==='ar'?' و':', ');
       return {reply:fmt(L==='ar'?'نقبل {list}. تأمينك {ins} مقبول.':'We accept {list}. Your {ins} cover is accepted.',{list:okList,ins:e.insurer[L]})};
@@ -627,14 +645,19 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     if(stage==='service'||svcPick){
       service=svcPick||text; stage='time';
       if(pendingTime){ var pt=pendingTime; pendingTime=null; return bookAt(pt); }
+      pending={type:'time'};
       return {reply:t.askTime, chips:t.times, mode:'time'};
     }
     var tr=timeResolve(x);
     if(tr){
-      if(tr.other) return {reply:fmt(t.unavailable,{t:tr.label}), chips:t.times, mode:'time'};
+      if(tr.other) return {reply:fmt(t.unavailable,{t:tr.pretty||tr.label}), chips:t.times, mode:'time'};
       if(rowIdx>=0){ time=tr.label; setTime(tr.label); setStatus('st_changed','b'); return {reply:fmt(t.changed,{t:tr.label}), mode:'changed'}; }
       if(!service){ pendingTime=tr.label; return {reply:t.askService, chips:t.services, mode:'service'}; }
       return bookAt(tr.label);
+    }
+    if(pending){
+      if(pending.type==='time') return {reply:t.askTime, chips:t.times, mode:'time'};
+      if(pending.type==='doctor-book') return {reply:fmt(t.bookOffer,{d:pending.doctor[L].name}), chips:[t.chips[2]]};
     }
     return {reply:t.fallback, chips:[t.chips[2]]};
   }
