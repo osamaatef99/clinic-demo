@@ -325,7 +325,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       return {reply:t.confirmed};
     }
     if(has(/سعر|سعره|تكلفة|بكم|price|cost|how much|كم (السعر|سعر|يكلف|تكلف)/)) return {reply:t.price};
-    if(has(/وش يعمل|ماذا يفعل|ايش يسوي|إيش يسوي|كيف يعمل|what does|what is it|features|what do you do/)) return {reply:t.what};
+    if(has(/وش يسوي|وش تسوي|وش تسوون|ايش يسوي|إيش يسوي|وش يعمل|ايش يعمل|وش الفكرة|وش هذا|ايش هذا|وش تقدم|وش تقدموا|كيف يشتغل|كيف يعمل|اشرح|ماذا يفعل|what does|what is it|how does it work|features|what do you do/)) return {reply:t.what};
     if(has(/غير|غيّر|أغير|اغير|تأجيل|تاجيل|وقت ثاني|change|reschedule|another time|move/)){
       if(rowIdx<0) return {reply:t.noBooking};
       var alts=t.times.filter(function(x){return x!==time;}).slice(0,2);
