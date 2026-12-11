@@ -269,6 +269,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       fallback:'هذا خارج المعلومات المتاحة لي. أقدر أحجز لك موعد وتناقشه مع الدكتور مباشرة، أو رقم العيادة 011 234 5678.',
       noBooking:'ما فيه حجز بعد. اكتب «أبغى موعد» ونبدأ.',
       cancelled:'تم إلغاء موعدك {t}. لو تحب وقتاً ثانياً، اكتب «أبغى موعد».',
+      unavailable:'ما عندي {t} غداً. المتاح 11:30 ص، أو 4:00 م، أو 6:30 م. أي وقت يناسبك؟',
       offer:'أقدر أحجز لك الحين إذا تحب.', notThatDay:'{d} ما يداوم {day}. أقرب يوم له {next}.', thatDay:'{d} يداوم {day}، من {h}.',
       beatCancel:'أُلغي الحجز', beatCancelB:'الصف اختفى من الجدول.',
       beatBook:'كُتب الحجز في الجدول', beatBookB:'صف جديد ظهر في الجدول، دون أن يكتبه أحد.',
@@ -302,6 +303,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       fallback:'That one is outside what I have. I can book you an appointment so you can ask the doctor directly, or the clinic number is 011 234 5678.',
       noBooking:'Nothing booked yet. Type "book me" and we start.',
       cancelled:'Your {t} appointment is cancelled. If you want another time, type "book me".',
+      unavailable:'I do not have {t} tomorrow. I have 11:30 AM, 4:00 PM or 6:30 PM. Which suits you?',
       offer:'I can book you now if you like.', notThatDay:'{d} is not in on {day}. The nearest day is {next}.', thatDay:'{d} is in on {day}, {h}.',
       beatCancel:'Booking cancelled', beatCancelB:'The row is gone from the sheet.',
       beatBook:'Booking written to the sheet', beatBookB:'A new row appeared in the sheet, with nobody typing it.',
@@ -325,7 +327,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   function greetText(){ return NAMED ? fmt(t.greetNamed,{c:esc(NAMED)}) : t.greet; }
   function disclaimText(){ return NAMED ? t.disclaimNamed : t.disclaim1; }
 
-  var L='ar', t=T.ar, stage='idle', service=null, time=null, rowIdx=-1, reminded=false, docPick=null, lastReply=null;
+  var L='ar', t=T.ar, stage='idle', service=null, time=null, rowIdx=-1, reminded=false, docPick=null, lastReply=null, pendingTime=null;
 
   function $(s,r){return (r||document).querySelector(s);}
   function scroll(){chat.scrollTop=chat.scrollHeight;}
@@ -426,6 +428,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   function norm2(v){
     var s=String(v||'');
     s=s.replace(/[٠-٩]/g,function(c){return String(ARD.indexOf(c));});
+    s=s.replace(/[۰-۹]/g,function(c){return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c));});
     s=s.replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'');
     s=s.replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
     s=s.toLowerCase();
@@ -458,13 +461,18 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     var i,j;
     for(i=0;i<CLINIC.doctors.length;i++){
       var d=CLINIC.doctors[i];
-      for(j=0;j<d.keys.length;j++){ if(x.indexOf(norm2(d.keys[j]))>-1){ e.doctor=d; break; } }
+      for(j=0;j<d.keys.length;j++){ if(x.indexOf(norm2(d.keys[j]))>-1){ e.doctor=d; e.docByName=true; break; } }
       if(e.doctor) break;
     }
-    if(!e.doctor){
+    var svcNamed=false;
+    for(i=0;i<CLINIC.services.length;i++){
+      var sv0=CLINIC.services[i];
+      if(x.indexOf(norm2(sv0.ar))>-1||x.indexOf(norm2(sv0.en))>-1){ svcNamed=true; break; }
+    }
+    if(!e.doctor && !svcNamed){
       for(i=0;i<SPEC_ORDER.length;i++){
         if(hasAny(x,SPEC[SPEC_ORDER[i]])){
-          for(j=0;j<CLINIC.doctors.length;j++){ if(CLINIC.doctors[j].specKey===SPEC_ORDER[i]){ e.doctor=CLINIC.doctors[j]; break; } }
+          for(j=0;j<CLINIC.doctors.length;j++){ if(CLINIC.doctors[j].specKey===SPEC_ORDER[i]){ e.doctor=CLINIC.doctors[j]; e.docBySpec=true; break; } }
           if(e.doctor) break;
         }
       }
@@ -507,12 +515,49 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       (L==='ar'?'. السعر النهائي يتأكد بعد الكشف.':'. The final price is confirmed after the examination.');
   }
 
+  function timeSlots(){
+    return t.times.map(function(lbl){
+      var n=norm2(lbl), m=n.match(/(\d{1,2}):(\d{2})/);
+      var h=m?parseInt(m[1],10):0, mi=m?parseInt(m[2],10):0;
+      if(/م|pm/.test(n)&&h<12) h+=12;
+      return {label:lbl,h:h,m:mi};
+    });
+  }
+  function timeResolve(x){
+    var slots=timeSlots();
+    var bare=x.match(/^(\d{1,2})$/);
+    if(bare&&stage==='time'){
+      var n=parseInt(bare[1],10);
+      if(n>=1&&n<=slots.length) return {label:slots[n-1].label};
+      return null;
+    }
+    if(!/\d/.test(x)&&!/ونص|ونصف/.test(x)) return null;
+    var half=/ونص|ونصف|و نص/.test(x);
+    var m=x.match(/(\d{1,2})(?::(\d{2}))?/);
+    if(!m) return null;
+    var h=parseInt(m[1],10), mi=m[2]?parseInt(m[2],10):(half?30:0);
+    var pm=/العصر|الظهر|مساء|المغرب|الليل|\bpm\b|(^|\s)م(\s|$)/.test(x);
+    var am=/صباح|\bam\b|(^|\s)ص(\s|$)/.test(x);
+    if(pm&&h<12) h+=12;
+    if(am&&h===12) h=0;
+    for(var i=0;i<slots.length;i++){
+      if(slots[i].h%12===h%12&&slots[i].m===mi) return {label:slots[i].label};
+    }
+    var explicit=pm||am||h>12;
+    var hh=h%12||12, ap=(h>=12)?'م':'ص';
+    return {label:hh+':'+(mi<10?'0':'')+mi+(explicit?' '+ap:''), other:true};
+  }
+  function bookAt(lbl){
+    time=lbl; addRow(lbl,service||t.services[0]); stage='booked';
+    beat('01',t.beatBook,t.beatBookB,true);
+    return {reply:fmt(t.booked,{s:service||t.services[0],t:lbl}), mode:'booked'};
+  }
   function routeRaw(text){
     var x=norm2(text);
     var e=read(x);
     var has=function(re){return re.test(x);};
     var wantBook=has(/احجز|حجز|موعد|book|appointment|reserve|slot|عاوز|عايز|ابغي|ابغى|اريد/);
-    var wantPrice=has(/سعر|بكام|بكم|كام|تكلفه|تكلفة|price|cost|fee|how much|كم يكلف|كم السعر/);
+    var wantPrice=has(/سعر|بكام|بكم|كام|تكلفه|تكلفة|price|cost|fee|how much|كم يكلف|كم السعر|(^|\s)كم(\s|$)/);
     var wantHours=has(/دوام|مواعيد|متي|امتي|ساعات|وقت العمل|hours|open|closing|close|schedule/);
     var wantAvail=has(/موجود|متاح|اليوم|بكره|بكره|available|in today|working today|دوامه|دوامها/);
 
@@ -521,7 +566,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       setStatus('st_confirmed','c'); beat('✓',t.beatConfirm,t.beatConfirmB,true);
       return {reply:t.confirmed};
     }
-    if(has(/طارئ|طوارئ|نزيف|الم|وجع|تورم|اسعاف|emergency|bleeding|pain|swelling/)) return {reply:C('emergency')};
+    if(has(/طارئ|طوارئ|نزيف|وجع|تورم|اسعاف|(^|\s)الم(\s|$)|الم شديد|emergency|bleeding|swelling|severe pain/)) return {reply:C('emergency')};
     if(has(/الغاء|الغي|الغوا|cancel/)){
       if(rowIdx>=0) return {reply:fmt(t.cancelled,{t:time}), mode:'cancelled'};
       return {reply:C('cancel'), chips:[t.chips[2]]};
@@ -533,7 +578,9 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     }
 
     /* a doctor, named or by specialty */
-    if(e.doctor){
+    var doctorWord=has(/دكتور|دكتوره|طبيب|doctor|\bdr\b/);
+    var priceAboutService=e.docBySpec&&!e.docByName&&wantPrice&&e.service&&!doctorWord;
+    if(e.doctor&&!priceAboutService){
       var d=e.doctor;
       if(wantBook){
         service=d.spec[L]; stage='time';
@@ -552,7 +599,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       var okList=INSURERS.map(function(v){return v[L];}).join(L==='ar'?' و':', ');
       return {reply:fmt(L==='ar'?'نقبل {list}. تأمينك {ins} مقبول.':'We accept {list}. Your {ins} cover is accepted.',{list:okList,ins:e.insurer[L]})};
     }
-    if(has(/تامين|insurance|bupa|بوبا|medgulf|tawuniya|تعاونيه/)) return {reply:C('insurance')};
+    if(has(/تامين|insurance|bupa|بوبا|medgulf|tawuniya|تعاونيه|axa|ملاذ|mednet|bcare|سلامه|الاتحاد/)) return {reply:C('insurance')};
     if(e.day||wantHours||has(/متي تفتح|ساعات/)) return {reply:C('hours')+' '+(L==='ar'?'نتوقف 20 دقيقة عند كل صلاة.':'We pause 20 minutes at each prayer.')};
     var info=[];
     if(has(/صلا|prayer|pray/)) info.push(C('prayer'));
@@ -577,15 +624,17 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     if(wantBook) return {reply:t.askService, chips:t.services, mode:'service'};
 
     var svcPick=t.services.filter(function(v){return norm2(v)===x;})[0];
-    if(stage==='service'||svcPick){ service=svcPick||text; stage='time'; return {reply:t.askTime, chips:t.times, mode:'time'}; }
-    var timePick=t.times.concat(t.otherTimes).filter(function(v){return norm2(v)===x;})[0];
-    var looksTime=/\d/.test(x)||/(ص|م|am|pm)$/.test(x);
-    if(timePick||(stage==='time'&&looksTime)){
-      var tm=timePick||text;
-      if(rowIdx>=0){ time=tm; setTime(tm); setStatus('st_changed','b'); return {reply:fmt(t.changed,{t:tm}), mode:'changed'}; }
-      time=tm; addRow(tm,service||t.services[0]); stage='booked';
-      beat('01',t.beatBook,t.beatBookB,true);
-      return {reply:fmt(t.booked,{s:service||t.services[0],t:tm}), mode:'booked'};
+    if(stage==='service'||svcPick){
+      service=svcPick||text; stage='time';
+      if(pendingTime){ var pt=pendingTime; pendingTime=null; return bookAt(pt); }
+      return {reply:t.askTime, chips:t.times, mode:'time'};
+    }
+    var tr=timeResolve(x);
+    if(tr){
+      if(tr.other) return {reply:fmt(t.unavailable,{t:tr.label}), chips:t.times, mode:'time'};
+      if(rowIdx>=0){ time=tr.label; setTime(tr.label); setStatus('st_changed','b'); return {reply:fmt(t.changed,{t:tr.label}), mode:'changed'}; }
+      if(!service){ pendingTime=tr.label; return {reply:t.askService, chips:t.services, mode:'service'}; }
+      return bookAt(tr.label);
     }
     return {reply:t.fallback, chips:[t.chips[2]]};
   }
