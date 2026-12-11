@@ -329,7 +329,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   function greetText(){ return NAMED ? fmt(t.greetNamed,{c:esc(NAMED)}) : t.greet; }
   function disclaimText(){ return NAMED ? t.disclaimNamed : t.disclaim1; }
 
-  var L='ar', t=T.ar, stage='idle', service=null, time=null, rowIdx=-1, reminded=false, docPick=null, lastReply=null, pendingTime=null, pending=null;
+  var L='ar', t=T.ar, stage='idle', service=null, time=null, rowIdx=-1, reminded=false, docPick=null, lastReply=null, pendingTime=null, pending=null, changing=false;
 
   function $(s,r){return (r||document).querySelector(s);}
   function scroll(){chat.scrollTop=chat.scrollHeight;}
@@ -528,7 +528,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   function timeResolve(x){
     var slots=timeSlots();
     var bare=x.match(/^(\d{1,2})$/);
-    if(bare&&stage==='time'){
+    if(bare&&(stage==='time'||rowIdx>=0)){
       var n=parseInt(bare[1],10);
       if(n>=1&&n<=slots.length) return {label:slots[n-1].label};
       if(n>=4&&n<=9) return {label:n+':00', pretty:n+':00 م', other:true};
@@ -550,7 +550,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     return {label:hh+':'+(mi<10?'0':'')+mi+(explicit?' '+ap:''), other:true};
   }
   function bookAt(lbl){
-    pending=null; time=lbl; addRow(lbl,service||t.services[0]); stage='booked';
+    pending=null; changing=false; time=lbl; addRow(lbl,service||t.services[0]); stage='booked';
     beat('01',t.beatBook,t.beatBookB,true);
     return {reply:fmt(t.booked,{s:service||t.services[0],t:lbl}), mode:'booked'};
   }
@@ -585,12 +585,13 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     }
     if(has(/طارئ|طوارئ|نزيف|وجع|تورم|اسعاف|(^|\s)الم(\s|$)|الم شديد|emergency|bleeding|swelling|severe pain/)) return {reply:C('emergency')};
     if(has(/الغاء|الغي|الغوا|cancel/)){
-      if(rowIdx>=0){ pending=null; return {reply:fmt(t.cancelled,{t:time}), mode:'cancelled'}; }
+      if(rowIdx>=0){ pending=null; changing=false; return {reply:fmt(t.cancelled,{t:time}), mode:'cancelled'}; }
       return {reply:C('cancel'), chips:[t.chips[2]]};
     }
     if(has(/تاجيل|غيير|غير|اغير|reschedule|change|move|another time/)){
       if(rowIdx<0) return {reply:C('cancel'), chips:[t.chips[2]]};
       var alts=t.times.filter(function(v){return v!==time;}).slice(0,2);
+      changing=true;
       return {reply:fmt(t.curBooking,{t:time}), chips:alts, mode:'change'};
     }
 
@@ -651,7 +652,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     var tr=timeResolve(x);
     if(tr){
       if(tr.other) return {reply:fmt(t.unavailable,{t:tr.pretty||tr.label}), chips:t.times, mode:'time'};
-      if(rowIdx>=0){ time=tr.label; setTime(tr.label); setStatus('st_changed','b'); return {reply:fmt(t.changed,{t:tr.label}), mode:'changed'}; }
+      if(changing&&rowIdx>=0){ changing=false; time=tr.label; setTime(tr.label); setStatus('st_changed','b'); return {reply:fmt(t.changed,{t:tr.label}), mode:'changed'}; }
       if(!service){ pendingTime=tr.label; return {reply:t.askService, chips:t.services, mode:'service'}; }
       return bookAt(tr.label);
     }
