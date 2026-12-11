@@ -333,7 +333,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   function greetText(){ return NAMED ? fmt(t.greetNamed,{c:esc(NAMED)}) : t.greet; }
   function disclaimText(){ return NAMED ? t.disclaimNamed : t.disclaim1; }
 
-  var L='ar', t=T.ar, stage='idle', service=null, time=null, rowIdx=-1, reminded=false, docPick=null, lastReply=null, pendingTime=null, pending=null, changing=false;
+  var L='ar', t=T.ar, stage='idle', service=null, time=null, rowIdx=-1, reminded=false, docPick=null, lastReply=null, pendingTime=null, pending=null, changing=false, bookSeq=0;
 
   function $(s,r){return (r||document).querySelector(s);}
   function scroll(){chat.scrollTop=chat.scrollHeight;}
@@ -406,6 +406,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   }
   function esc(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function cancelRow(){
+    bookSeq++;
     clearBeats();
     var rows=sheet.querySelectorAll('.row:not(.hd)'), rowsM=sheetM.querySelectorAll('.row:not(.hd)');
     [rows,rowsM].forEach(function(list){
@@ -587,6 +588,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     return {label:hh+':'+(mi<10?'0':'')+mi+(explicit?' '+ap:''), other:true};
   }
   function bookAt(lbl){
+    bookSeq++;
     clearBeats();
     pending=null; changing=false; time=lbl; addRow(lbl,service||t.services[0]); stage='booked';
     beat('01',t.beatBook,t.beatBookB,true);
@@ -720,7 +722,9 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     if(r.chips){ setTimeout(function(){ setChips(r.chips); }, 700); }
     if(r.mode==='cancelled'){ cancelRow(); setTimeout(function(){ beat('✓',t.beatCancel,t.beatCancelB,false); },700); }
     if(r.mode==='booked'){
+      var mySeq=++bookSeq;
       setTimeout(function(){
+        if(mySeq!==bookSeq||rowIdx<0) return;
         jump();
         bubble(fmt(t.remind,{t:time})+'<small>'+stamp()+'</small>','in');
         setStatus('st_reminded','b');
