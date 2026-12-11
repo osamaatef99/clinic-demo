@@ -258,8 +258,8 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       disclaimNamed:'عرض توضيحي: الردود جاهزة مسبقاً، وليست رقماً حياً. الأطباء والأسعار أمثلة. التشغيل الفعلي يحتاج ربط رقم واتساب وتقويم حقيقيين.',
       price:'التأسيس 7,500 ريال، والاشتراك الشهري 1,500. أول ثلاثة عملاء: 4,900 تأسيس و900 شهرياً مقابل شهادة مكتوبة وإذن بعرض العمل.',
       what:'خمسة أجزاء تعمل كواحد: الرد الفوري، الحجز في الجدول، التذكير قبل الموعد، المتابعة بعد الزيارة، وتقرير صباحي. المبني والمُجرَّب الآن الحجز والتذكير.',
-      askService:'أي خدمة تحتاج؟', askTime:'متاح غداً 11:30 ص، أو 4:00 م، أو 6:30 م. أي وقت يناسبك؟',
-      askTimeDoc:'متاح عند {d} غداً 11:30 ص، أو 4:00 م، أو 6:30 م. أي وقت يناسبك؟',
+      askService:'أي خدمة تحتاج؟', askTime:'متاح غداً {slots}. أي وقت يناسبك؟',
+      askTimeDoc:'متاح عند {d} غداً {slots}. أي وقت يناسبك؟',
       unknownSvc:'هذا العلاج ما هو في قائمة أسعارنا المنشورة. عندنا كشف عام 100 ريال، وتقدر تسأل الدكتور عن التكلفة في الزيارة. تحب أحجز لك؟',
       booked:'تم الحجز: {s}، غداً {t}. سيصلك تذكير قبل الموعد بـ24 ساعة.',
       curBooking:'موعدك الحالي غداً {t}. عندي أوقات ثانية، اختر من الأسفل.',
@@ -269,7 +269,9 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       fallback:'هذا خارج المعلومات المتاحة لي. أقدر أحجز لك موعد وتناقشه مع الدكتور مباشرة، أو رقم العيادة 011 234 5678.',
       noBooking:'ما فيه حجز بعد. اكتب «أبغى موعد» ونبدأ.',
       cancelled:'تم إلغاء موعدك {t}. لو تحب وقتاً ثانياً، اكتب «أبغى موعد».',
-      unavailable:'ما عندي {t} غداً. المتاح 11:30 ص، أو 4:00 م، أو 6:30 م. أي وقت يناسبك؟',
+      unavailable:'ما عندي {t} غداً. المتاح {slots}. أي وقت يناسبك؟',
+      takenSlot:'{t} محجوز. المتاح {slots}.',
+      noSlots:'ما فيه أوقات فاضية غداً. تحب أحجز لك أول موعد بعده؟',
       okNo:'تمام. تحب أساعدك في شيء ثاني؟', bookOffer:'تحب أحجز لك عند {d}؟', tomorrowOk:'تمام، بكرة. أي وقت يناسبك؟',
       offer:'أقدر أحجز لك الحين إذا تحب.', notThatDay:'{d} ما يداوم {day}. أقرب يوم له {next}.', thatDay:'{d} يداوم {day}، من {h}.',
       beatCancel:'أُلغي الحجز', beatCancelB:'الصف اختفى من الجدول.',
@@ -293,8 +295,8 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       disclaimNamed:'Illustrated demo: replies are pre-written, not a live number. The doctors and prices are examples. Real use needs a WhatsApp number and a calendar connected.',
       price:'7,500 SAR to set up, 1,500 SAR a month. First three clients: 4,900 set up and 900 a month for a written testimonial and permission to show the work.',
       what:'Five parts working as one: instant replies, the booking written to the sheet, the reminder before the visit, follow-up after it, and a morning report. What is built and tested today is the booking and the reminder.',
-      askService:'Which service do you need?', askTime:'Tomorrow I have 11:30 AM, 4:00 PM or 6:30 PM. Which suits you?',
-      askTimeDoc:'With {d} I have tomorrow 11:30 AM, 4:00 PM or 6:30 PM. Which suits you?',
+      askService:'Which service do you need?', askTime:'Tomorrow I have {slots}. Which suits you?',
+      askTimeDoc:'With {d} I have tomorrow {slots}. Which suits you?',
       unknownSvc:'That treatment is not on our published price list. A general check-up is 100 SAR, and you can ask the doctor about the cost during the visit. Shall I book you?',
       booked:'Booked: {s}, tomorrow at {t}. A reminder will reach you 24 hours before.',
       curBooking:'Your booking is tomorrow at {t}. I have other times, pick one below.',
@@ -304,7 +306,9 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       fallback:'That one is outside what I have. I can book you an appointment so you can ask the doctor directly, or the clinic number is 011 234 5678.',
       noBooking:'Nothing booked yet. Type "book me" and we start.',
       cancelled:'Your {t} appointment is cancelled. If you want another time, type "book me".',
-      unavailable:'I do not have {t} tomorrow. I have 11:30 AM, 4:00 PM or 6:30 PM. Which suits you?',
+      unavailable:'I do not have {t} tomorrow. I have {slots}. Which suits you?',
+      takenSlot:'{t} is taken. I have {slots}.',
+      noSlots:'Nothing free tomorrow. Shall I book you the first opening after that?',
       okNo:'Fine. Anything else I can help with?', bookOffer:'Shall I book you with {d}?', tomorrowOk:'Tomorrow it is. Which time suits you?',
       offer:'I can book you now if you like.', notThatDay:'{d} is not in on {day}. The nearest day is {next}.', thatDay:'{d} is in on {day}, {h}.',
       beatCancel:'Booking cancelled', beatCancelB:'The row is gone from the sheet.',
@@ -367,6 +371,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   }
   function addRow(tm,svc){
     if(emptyEl){emptyEl.remove();emptyEl=null;}
+    if(taken.indexOf(tm)===-1) taken.push(tm);
     var r=document.createElement('div');
     r.className='row new';
     r.innerHTML='<span class="t">'+tm+'</span><span>'+svc+'</span><span class="st b">'+t.st_booked+'</span>';
@@ -389,6 +394,9 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   }
   function setTime(tm){
     var rows=sheet.querySelectorAll('.row:not(.hd)'), rowsM=sheetM.querySelectorAll('.row:not(.hd)');
+    var oldEl=rows.length?rows[rows.length-1].querySelector('.t'):null;
+    if(oldEl){ var oi=taken.indexOf(oldEl.textContent); if(oi>-1) taken.splice(oi,1); }
+    if(taken.indexOf(tm)===-1) taken.push(tm);
     [rows,rowsM].forEach(function(list){
       var el=list[list.length-1]; if(!el) return;
       var c=el.querySelector('.t'); if(!c) return;
@@ -399,7 +407,13 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   function esc(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function cancelRow(){
     var rows=sheet.querySelectorAll('.row:not(.hd)'), rowsM=sheetM.querySelectorAll('.row:not(.hd)');
-    [rows,rowsM].forEach(function(list){ if(list.length) list[list.length-1].remove(); });
+    [rows,rowsM].forEach(function(list){
+      if(list.length){
+        var el=list[list.length-1], c=el.querySelector('.t');
+        if(c){ var i=taken.indexOf(c.textContent); if(i>-1) taken.splice(i,1); }
+        el.remove();
+      }
+    });
     rowIdx=-1; time=null; service=null; stage='idle';
     mbeat.classList.remove('on');
     if(sheetM.children.length<=1) sheetM.innerHTML='';
@@ -517,6 +531,26 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       (L==='ar'?'. السعر النهائي يتأكد بعد الكشف.':'. The final price is confirmed after the examination.');
   }
 
+  var taken=[];
+  function freeSlots(){ return t.times.filter(function(v){return taken.indexOf(v)===-1;}); }
+  function slotsText(list){ return list.join(L==='ar'?'، أو ':', '); }
+  function askTimeMsg(){ var f=freeSlots(); return f.length?fmt(t.askTime,{slots:slotsText(f)}):t.noSlots; }
+  function askTimeDocMsg(d){ var f=freeSlots(); return f.length?fmt(t.askTimeDoc,{d:d[L].name,slots:slotsText(f)}):t.noSlots; }
+  function seedRows(){
+    taken=[];
+    var rows=sheet.querySelectorAll('.row:not(.hd)');
+    [].forEach.call(rows,function(r){r.remove();});
+    sheetM.innerHTML='';
+    if(emptyEl){emptyEl.remove();emptyEl=null;}
+    addRow(t.times[0], t.services[0]);
+    var last=sheet.querySelectorAll('.row:not(.hd)');
+    var st=last.length?last[last.length-1].querySelector('.st'):null;
+    if(st){ st.className='st c'; st.textContent=t.st_confirmed; }
+    var mM=sheetM.querySelectorAll('.row:not(.hd)');
+    if(mM.length){ var st2=mM[mM.length-1].querySelector('.st'); if(st2){ st2.className='st c'; st2.textContent=t.st_confirmed; } }
+    mbeat.classList.remove('on');
+    rowIdx=-1; stage='idle'; service=null; time=null;
+  }
   function timeSlots(){
     return t.times.map(function(lbl){
       var n=norm2(lbl), m=n.match(/(\d{1,2}):(\d{2})/);
@@ -568,13 +602,13 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     if(pending){
       if(pending.type==='doctor-book'){
         if(isYes||x==='1'){ var dd=pending.doctor; pending={type:'time'}; service=dd.spec[L]; stage='time';
-          return {reply:fmt(t.askTimeDoc,{d:dd[L].name}), chips:t.times, mode:'time'}; }
+          return {reply:askTimeDocMsg(dd), chips:freeSlots(), mode:'time'}; }
         if(isNo){ pending=null; return {reply:t.okNo}; }
       }
       if(pending.type==='time'){
         if(isNo){ pending=null; stage='idle'; return {reply:t.okNo}; }
-        if(has(/بكره|غدا|tomorrow/)) return {reply:t.tomorrowOk, chips:t.times, mode:'time'};
-        if(isYes) return {reply:t.askTime, chips:t.times, mode:'time'};
+        if(has(/بكره|غدا|tomorrow/)) return {reply:t.tomorrowOk, chips:freeSlots(), mode:'time'};
+        if(isYes) return {reply:askTimeMsg(), chips:freeSlots(), mode:'time'};
       }
     }
 
@@ -602,7 +636,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       var d=e.doctor;
       if(wantBook){
         service=d.spec[L]; stage='time'; pending={type:'time'};
-        return {reply:fmt(t.askTimeDoc,{d:d[L].name}), chips:t.times, mode:'time'};
+        return {reply:askTimeDocMsg(d), chips:freeSlots(), mode:'time'};
       }
       var bits=[];
       if(e.day||wantAvail||wantHours) bits.push(avail(d,e.day));
@@ -613,7 +647,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     }
 
     if(e.service&&wantPrice) return {reply:svcPrice(e.service)};
-    if(e.service&&wantBook){ service=e.service[L]; stage='time'; pending={type:'time'}; return {reply:t.askTime, chips:t.times, mode:'time'}; }
+    if(e.service&&wantBook){ service=e.service[L]; stage='time'; pending={type:'time'}; return {reply:askTimeMsg(), chips:freeSlots(), mode:'time'}; }
     if(e.insurer){
       var okList=INSURERS.map(function(v){return v[L];}).join(L==='ar'?' و':', ');
       return {reply:fmt(L==='ar'?'نقبل {list}. تأمينك {ins} مقبول.':'We accept {list}. Your {ins} cover is accepted.',{list:okList,ins:e.insurer[L]})};
@@ -647,17 +681,18 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       service=svcPick||text; stage='time';
       if(pendingTime){ var pt=pendingTime; pendingTime=null; return bookAt(pt); }
       pending={type:'time'};
-      return {reply:t.askTime, chips:t.times, mode:'time'};
+      return {reply:askTimeMsg(), chips:freeSlots(), mode:'time'};
     }
     var tr=timeResolve(x);
     if(tr){
-      if(tr.other) return {reply:fmt(t.unavailable,{t:tr.pretty||tr.label}), chips:t.times, mode:'time'};
+      if(tr.other) return {reply:fmt(t.unavailable,{t:tr.pretty||tr.label,slots:slotsText(freeSlots())}), chips:freeSlots(), mode:'time'};
+      if(taken.indexOf(tr.label)>-1) return {reply:fmt(t.takenSlot,{t:tr.label,slots:slotsText(freeSlots())}), chips:freeSlots(), mode:'time'};
       if(changing&&rowIdx>=0){ changing=false; time=tr.label; setTime(tr.label); setStatus('st_changed','b'); return {reply:fmt(t.changed,{t:tr.label}), mode:'changed'}; }
       if(!service){ pendingTime=tr.label; return {reply:t.askService, chips:t.services, mode:'service'}; }
       return bookAt(tr.label);
     }
     if(pending){
-      if(pending.type==='time') return {reply:t.askTime, chips:t.times, mode:'time'};
+      if(pending.type==='time') return {reply:askTimeMsg(), chips:freeSlots(), mode:'time'};
       if(pending.type==='doctor-book') return {reply:fmt(t.bookOffer,{d:pending.doctor[L].name}), chips:[t.chips[2]]};
     }
     if(isNo) return {reply:t.okNo};
@@ -725,12 +760,14 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     chat.innerHTML=''; beatsEl.innerHTML=''; sheet.querySelectorAll('.row:not(.hd)').forEach(function(r){r.remove();});
     sheetM.innerHTML=''; mbeat.classList.remove('on');
     stage='idle'; service=null; time=null; rowIdx=-1;
+    seedRows();
     bubble(greetText()+'<small>'+stamp()+'</small>','in');
   });
   sendBtn.addEventListener('click',function(){send(inp.value);});
   inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send(inp.value);}});
 
   applyLang();
+  seedRows();
   bubble(greetText()+'<small>'+stamp()+'</small>','in');
   function play(list,opts){
     opts=opts||{};
