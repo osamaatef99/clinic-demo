@@ -81,6 +81,7 @@ font-weight:600;font-size:.86rem;cursor:pointer;transition:.2s var(--ease)}
 border-bottom:1px solid #11181f;transition:background .5s var(--ease)}
 .row.hd{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);border-bottom-color:var(--line)}
 .row.new{background:rgba(200,247,81,.06);animation:rowin .55s var(--ease)}
+.row.upd{background:rgba(200,247,81,.12);animation:rowin .45s var(--ease)}
 @keyframes rowin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .row .t{font-family:var(--mono);font-size:.78rem;color:var(--ink)}
 .row .st{font-size:.74rem;color:var(--ink2)}
@@ -137,7 +138,6 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     <p class="sub" data-i18n="sub">اكتب رسالة كما لو كنت مريضاً. شاهد الرد، والحجز وهو يُكتب في الجدول، والتذكير وهو ينطلق.</p>
     <p class="disclaim">
       <span data-i18n="disclaim1">عرض توضيحي: الردود جاهزة مسبقاً، وليست رقماً حياً. التشغيل الفعلي يحتاج ربط رقم واتساب وتقويم حقيقيين.</span>
-      <span dir="ltr" lang="en" data-i18n="disclaim2">Illustrated demo: replies are pre-written, not a live number. Real use needs a WhatsApp number and a calendar connected.</span>
     </p>
   </div>
 
@@ -300,6 +300,15 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       st.className='st '+cls; st.textContent=t[key];
     });
   }
+  function setTime(tm){
+    var rows=sheet.querySelectorAll('.row:not(.hd)'), rowsM=sheetM.querySelectorAll('.row:not(.hd)');
+    [rows,rowsM].forEach(function(list){
+      var el=list[list.length-1]; if(!el) return;
+      var c=el.querySelector('.t'); if(!c) return;
+      c.textContent=tm;
+      el.classList.add('upd'); setTimeout(function(){el.classList.remove('upd');},900);
+    });
+  }
   function beat(icon,title,body,lime){
     var d=document.createElement('div');
     d.className='beat'+(lime?' lime':'');
@@ -338,7 +347,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     }
     if(stage==='time'||t.times.indexOf(text)>=0||t.otherTimes.indexOf(text)>=0){
       var tm=text;
-      if(rowIdx>=0){ time=tm; setStatus('st_changed','b'); return {reply:fmt(t.changed,{t:tm}), mode:'changed'}; }
+      if(rowIdx>=0){ time=tm; setTime(tm); setStatus('st_changed','b'); return {reply:fmt(t.changed,{t:tm}), mode:'changed'}; }
       time=tm; addRow(tm,service||t.services[0]); stage='booked';
       beat('01',t.beatBook,t.beatBookB,true);
       return {reply:fmt(t.booked,{s:service||t.services[0],t:tm}), mode:'booked'};
