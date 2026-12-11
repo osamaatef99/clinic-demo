@@ -258,13 +258,13 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       disclaimNamed:'عرض توضيحي: الردود جاهزة مسبقاً، وليست رقماً حياً. الأطباء والأسعار أمثلة. التشغيل الفعلي يحتاج ربط رقم واتساب وتقويم حقيقيين.',
       price:'التأسيس 7,500 ريال، والاشتراك الشهري 1,500. أول ثلاثة عملاء: 4,900 تأسيس و900 شهرياً مقابل شهادة مكتوبة وإذن بعرض العمل.',
       what:'خمسة أجزاء تعمل كواحد: الرد الفوري، الحجز في الجدول، التذكير قبل الموعد، المتابعة بعد الزيارة، وتقرير صباحي. المبني والمُجرَّب الآن الحجز والتذكير.',
-      askService:'أي خدمة تحتاج؟', askTime:'متاح غداً {slots}. أي وقت يناسبك؟',
-      askTimeDoc:'متاح عند {d} غداً {slots}. أي وقت يناسبك؟',
+      askService:'أي خدمة تحتاج؟', askTime:'المتاح: {slots}. أي وقت يناسبك؟',
+      askTimeDoc:'المتاح عند {d}: {slots}. أي وقت يناسبك؟',
       unknownSvc:'هذا العلاج ما هو في قائمة أسعارنا المنشورة. عندنا كشف عام 100 ريال، وتقدر تسأل الدكتور عن التكلفة في الزيارة. تحب أحجز لك؟',
-      booked:'تم الحجز: {s}، غداً {t}. سيصلك تذكير قبل الموعد بـ24 ساعة.',
-      curBooking:'موعدك الحالي غداً {t}. عندي أوقات ثانية، اختر من الأسفل.',
+      booked:'تم الحجز: {s}، {t}. {r}',
+      curBooking:'موعدك الحالي {t}. عندي أوقات ثانية، اختر من الأسفل.',
       changed:'تم التعديل إلى {t}. الجدول تحدّث.',
-      remind:'تذكير: موعدك غداً {t}. رد بـ1 للتأكيد.',
+      remind:'تذكير: موعدك {t}. رد بـ1 للتأكيد.',
       confirmed:'تم التأكيد ✓ نراكم غداً.',
       fallback:'هذا خارج المعلومات المتاحة لي. أقدر أحجز لك موعد وتناقشه مع الدكتور مباشرة، أو رقم العيادة 011 234 5678.',
       noBooking:'ما فيه حجز بعد. اكتب «أبغى موعد» ونبدأ.',
@@ -278,7 +278,10 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       beatBook:'كُتب الحجز في الجدول', beatBookB:'صف جديد ظهر في الجدول، دون أن يكتبه أحد.',
       beatRemind:'انطلق التذكير', beatRemindB:'قبل الموعد بـ24 ساعة، على نفس رقم المحادثة.',
       beatConfirm:'أكّد المريض', beatConfirmB:'الحالة تغيّرت في الجدول تلقائياً.',
-      jump:'بعد 24 ساعة · تسريع', now:'الآن', services:['تنظيف الأسنان','حشوة','كشف عام'],
+      jump:'بعد 24 ساعة · تسريع', jump2:'بعد ساعتين · تسريع', now:'الآن',
+      dayToday:'اليوم', dayTomorrow:'غداً',
+      rem24:'سيصلك تذكير قبل الموعد بـ24 ساعة.', rem2:'سيصلك تذكير قبل الموعد بساعتين.', remNow:'الموعد أقرب من ساعتين، فالتأكيد يصير الآن.',
+      beatNow:'تأكيد فوري', beatNowB:'المريض أكّد وقت الحجز.', services:['تنظيف الأسنان','حشوة','كشف عام'],
       times:['11:30 ص','1:00 م','4:00 م','5:00 م','6:00 م'], otherTimes:['4:00 م','5:00 م','6:00 م']},
     en:{h1:'Watch the booking system work',
       sub:'Type a message as if you were a patient. See the reply, the booking landing in the sheet, and the reminder firing.',
@@ -295,13 +298,13 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       disclaimNamed:'Illustrated demo: replies are pre-written, not a live number. The doctors and prices are examples. Real use needs a WhatsApp number and a calendar connected.',
       price:'7,500 SAR to set up, 1,500 SAR a month. First three clients: 4,900 set up and 900 a month for a written testimonial and permission to show the work.',
       what:'Five parts working as one: instant replies, the booking written to the sheet, the reminder before the visit, follow-up after it, and a morning report. What is built and tested today is the booking and the reminder.',
-      askService:'Which service do you need?', askTime:'Tomorrow I have {slots}. Which suits you?',
-      askTimeDoc:'With {d} I have tomorrow {slots}. Which suits you?',
+      askService:'Which service do you need?', askTime:'I have {slots}. Which suits you?',
+      askTimeDoc:'With {d} I have {slots}. Which suits you?',
       unknownSvc:'That treatment is not on our published price list. A general check-up is 100 SAR, and you can ask the doctor about the cost during the visit. Shall I book you?',
-      booked:'Booked: {s}, tomorrow at {t}. A reminder will reach you 24 hours before.',
-      curBooking:'Your booking is tomorrow at {t}. I have other times, pick one below.',
+      booked:'Booked: {s}, {t}. {r}',
+      curBooking:'Your booking is {t}. I have other times, pick one below.',
       changed:'Moved to {t}. The sheet is updated.',
-      remind:'Reminder: your appointment is tomorrow at {t}. Reply 1 to confirm.',
+      remind:'Reminder: your appointment is {t}. Reply 1 to confirm.',
       confirmed:'Confirmed ✓ See you tomorrow.',
       fallback:'That one is outside what I have. I can book you an appointment so you can ask the doctor directly, or the clinic number is 011 234 5678.',
       noBooking:'Nothing booked yet. Type "book me" and we start.',
@@ -315,7 +318,10 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       beatBook:'Booking written to the sheet', beatBookB:'A new row appeared in the sheet, with nobody typing it.',
       beatRemind:'Reminder fired', beatRemindB:'24 hours before the appointment, on the same conversation.',
       beatConfirm:'Patient confirmed', beatConfirmB:'The status changed in the sheet on its own.',
-      jump:'+24 hours · time compressed', now:'now', services:['Teeth cleaning','Filling','General check-up'],
+      jump:'+24 hours · time compressed', jump2:'+2 hours · time compressed', now:'now',
+      dayToday:'today', dayTomorrow:'tomorrow',
+      rem24:'A reminder will reach you 24 hours before.', rem2:'A reminder will reach you 2 hours before.', remNow:'The appointment is less than two hours away, so it is confirmed now.',
+      beatNow:'Confirmed on the spot', beatNowB:'The patient confirmed at the time of booking.', services:['Teeth cleaning','Filling','General check-up'],
       times:['11:30 AM','1:00 PM','4:00 PM','5:00 PM','6:00 PM'], otherTimes:['4:00 PM','5:00 PM','6:00 PM']}
   };
   var NAMED=(function(){
@@ -333,7 +339,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   function greetText(){ return NAMED ? fmt(t.greetNamed,{c:esc(NAMED)}) : t.greet; }
   function disclaimText(){ return NAMED ? t.disclaimNamed : t.disclaim1; }
 
-  var L='ar', t=T.ar, stage='idle', service=null, time=null, rowIdx=-1, reminded=false, docPick=null, lastReply=null, pendingTime=null, pending=null, changing=false, bookSeq=0;
+  var L='ar', t=T.ar, stage='idle', service=null, time=null, rowIdx=-1, reminded=false, docPick=null, lastReply=null, pendingTime=null, pending=null, changing=false, bookSeq=0, lastRule='24';
 
   function $(s,r){return (r||document).querySelector(s);}
   function scroll(){chat.scrollTop=chat.scrollHeight;}
@@ -432,10 +438,10 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     beatsEl.appendChild(d);
     requestAnimationFrame(function(){d.classList.add('on');});
   }
-  function jump(){
+  function jump(label){
     var d=document.createElement('div');
     d.className='jump';
-    d.innerHTML='<span>'+t.jump+'</span><i></i>';
+    d.innerHTML='<span>'+(label||t.jump)+'</span><i></i>';
     chat.appendChild(d);
     requestAnimationFrame(function(){d.classList.add('on');scroll();});
   }
@@ -535,10 +541,35 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   }
 
   var taken=[];
-  function freeSlots(){ return t.times.filter(function(v){return taken.indexOf(v)===-1;}); }
+  var SLOTS=[];
+  function buildSlots(){
+    SLOTS=[];
+    var now=new Date();
+    [1.5,5,8,26,30].forEach(function(off){
+      var dt=new Date(now.getTime()+off*3600000);
+      dt.setMinutes(dt.getMinutes()<30?0:30,0,0);
+      SLOTS.push({at:dt, d:(dt.getDate()===now.getDate()&&dt.getMonth()===now.getMonth())?0:1});
+    });
+  }
+  function slotLabel(sl){
+    var h=sl.at.getHours(), m=sl.at.getMinutes();
+    var ap=(h>=12)?'م':'ص', hh=h%12||12;
+    return (sl.d===0?t.dayToday:t.dayTomorrow)+' '+hh+':'+(m<10?'0':'')+m+' '+ap;
+  }
+  function allLabels(){ return SLOTS.map(slotLabel); }
+  function freeSlots(){ return allLabels().filter(function(v){return taken.indexOf(v)===-1;}); }
   function slotsText(list){ return list.join(L==='ar'?'، أو ':', '); }
   function askTimeMsg(){ var f=freeSlots(); return f.length?fmt(t.askTime,{slots:slotsText(f)}):t.noSlots; }
   function askTimeDocMsg(d){ var f=freeSlots(); return f.length?fmt(t.askTimeDoc,{d:d[L].name,slots:slotsText(f)}):t.noSlots; }
+  function remRule(lbl){
+    var sl=null;
+    for(var i=0;i<SLOTS.length;i++){ if(slotLabel(SLOTS[i])===lbl){ sl=SLOTS[i]; break; } }
+    if(!sl) return '24';
+    var gap=sl.at.getTime()-Date.now();
+    if(gap>24*3600000) return '24';
+    if(gap>=2*3600000) return '2';
+    return 'now';
+  }
   function seedRows(){
     clearBeats();
     taken=[];
@@ -546,7 +577,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     [].forEach.call(rows,function(r){r.remove();});
     sheetM.innerHTML='';
     if(emptyEl){emptyEl.remove();emptyEl=null;}
-    addRow(t.times[0], t.services[0]);
+    addRow(allLabels()[1], t.services[0]);
     var last=sheet.querySelectorAll('.row:not(.hd)');
     var st=last.length?last[last.length-1].querySelector('.st'):null;
     if(st){ st.className='st c'; st.textContent=t.st_confirmed; }
@@ -556,7 +587,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     rowIdx=-1; stage='idle'; service=null; time=null;
   }
   function timeSlots(){
-    return t.times.map(function(lbl){
+    return allLabels().map(function(lbl){
       var n=norm2(lbl), m=n.match(/(\d{1,2}):(\d{2})/);
       var h=m?parseInt(m[1],10):0, mi=m?parseInt(m[2],10):0;
       if(/م|pm/.test(n)&&h<12) h+=12;
@@ -568,7 +599,8 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     var bare=x.match(/^(\d{1,2})$/);
     if(bare&&(stage==='time'||rowIdx>=0)){
       var n=parseInt(bare[1],10);
-      if(n>=1&&n<=slots.length) return {label:slots[n-1].label};
+      var free=freeSlots();
+      if(n>=1&&n<=free.length) return {label:free[n-1]};
       if(n>=4&&n<=9) return {label:n+':00', pretty:n+':00 م', other:true};
     }
     if(!/\d/.test(x)&&!/ونص|ونصف/.test(x)) return null;
@@ -590,9 +622,12 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   function bookAt(lbl){
     bookSeq++;
     clearBeats();
-    pending=null; changing=false; time=lbl; addRow(lbl,service||t.services[0]); stage='booked';
+    pending=null; changing=false; time=lbl;
+    lastRule=remRule(lbl);
+    addRow(lbl,service||t.services[0]); stage='booked';
     beat('01',t.beatBook,t.beatBookB,true);
-    return {reply:fmt(t.booked,{s:service||t.services[0],t:lbl}), mode:'booked'};
+    var remText=(lastRule==='24')?t.rem24:(lastRule==='2'?t.rem2:t.remNow);
+    return {reply:fmt(t.booked,{s:service||t.services[0],t:lbl,r:remText}), mode:'booked', rule:lastRule};
   }
   function routeRaw(text){
     var x=norm2(text);
@@ -618,7 +653,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       }
     }
 
-    if(/^1$/.test(x)||has(/^(تاكيد|اكد|confirm|yes)$/)){
+    if(!(pending&&pending.type==='time')&&(/^1$/.test(x)||has(/^(تاكيد|اكد|confirm|yes)$/))){
       if(rowIdx<0) return {reply:t.noBooking};
       pending=null; setStatus('st_confirmed','c'); beat('✓',t.beatConfirm,t.beatConfirmB,true);
       return {reply:t.confirmed};
@@ -723,14 +758,22 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     if(r.mode==='cancelled'){ cancelRow(); setTimeout(function(){ beat('✓',t.beatCancel,t.beatCancelB,false); },700); }
     if(r.mode==='booked'){
       var mySeq=++bookSeq;
-      setTimeout(function(){
-        if(mySeq!==bookSeq||rowIdx<0) return;
-        jump();
-        bubble(fmt(t.remind,{t:time})+'<small>'+stamp()+'</small>','in');
-        setStatus('st_reminded','b');
-        beat('02',t.beatRemind,t.beatRemindB,false);
-        setChips(['1']);
-      }, 2600);
+      if(r.rule==='now'){
+        setTimeout(function(){
+          if(mySeq!==bookSeq||rowIdx<0) return;
+          setStatus('st_confirmed','c');
+          beat('✓',t.beatNow,t.beatNowB,true);
+        },1200);
+      } else {
+        setTimeout(function(){
+          if(mySeq!==bookSeq||rowIdx<0) return;
+          jump(r.rule==='2'?t.jump2:t.jump);
+          bubble(fmt(t.remind,{t:time})+'<small>'+stamp()+'</small>','in');
+          setStatus('st_reminded','b');
+          beat('02',t.beatRemind,t.beatRemindB,false);
+          setChips(['1']);
+        }, 2600);
+      }
     }
   }
 
@@ -768,12 +811,14 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     chat.innerHTML=''; beatsEl.innerHTML=''; sheet.querySelectorAll('.row:not(.hd)').forEach(function(r){r.remove();});
     sheetM.innerHTML=''; mbeat.classList.remove('on');
     stage='idle'; service=null; time=null; rowIdx=-1;
+    buildSlots();
     seedRows();
     bubble(greetText()+'<small>'+stamp()+'</small>','in');
   });
   sendBtn.addEventListener('click',function(){send(inp.value);});
   inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send(inp.value);}});
 
+  buildSlots();
   applyLang();
   seedRows();
   bubble(greetText()+'<small>'+stamp()+'</small>','in');
