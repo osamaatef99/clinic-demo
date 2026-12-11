@@ -406,6 +406,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   }
   function esc(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function cancelRow(){
+    clearBeats();
     var rows=sheet.querySelectorAll('.row:not(.hd)'), rowsM=sheetM.querySelectorAll('.row:not(.hd)');
     [rows,rowsM].forEach(function(list){
       if(list.length){
@@ -422,6 +423,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       sheet.appendChild(emptyEl);
     }
   }
+  function clearBeats(){ beatsEl.innerHTML=''; mbeat.classList.remove('on'); }
   function beat(icon,title,body,lime){
     var d=document.createElement('div');
     d.className='beat'+(lime?' lime':'');
@@ -537,6 +539,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   function askTimeMsg(){ var f=freeSlots(); return f.length?fmt(t.askTime,{slots:slotsText(f)}):t.noSlots; }
   function askTimeDocMsg(d){ var f=freeSlots(); return f.length?fmt(t.askTimeDoc,{d:d[L].name,slots:slotsText(f)}):t.noSlots; }
   function seedRows(){
+    clearBeats();
     taken=[];
     var rows=sheet.querySelectorAll('.row:not(.hd)');
     [].forEach.call(rows,function(r){r.remove();});
@@ -584,6 +587,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     return {label:hh+':'+(mi<10?'0':'')+mi+(explicit?' '+ap:''), other:true};
   }
   function bookAt(lbl){
+    clearBeats();
     pending=null; changing=false; time=lbl; addRow(lbl,service||t.services[0]); stage='booked';
     beat('01',t.beatBook,t.beatBookB,true);
     return {reply:fmt(t.booked,{s:service||t.services[0],t:lbl}), mode:'booked'};
