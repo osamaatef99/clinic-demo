@@ -255,22 +255,71 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     emergency:{ar:'إذا فيه نزيف أو ألم شديد أو تورم، اتصل بالعيادة فوراً على 011 234 5678. وإذا كان الأمر خطراً، الهلال الأحمر 997.',
                en:'For bleeding, severe pain or swelling, call the clinic now on 011 234 5678. If it is an emergency, the Red Crescent is 997.'},
     doctors:[
-      {keys:['سارة','sara','العتيبي','otaibi'], specKey:'dental', dept:'dental', daysIdx:[0,1,2,3,4],
+      {keys:['سارة','sara','العتيبي','otaibi'], specKey:'dental', dept:'dental', g:'f', daysIdx:[0,1,2,3,4],
        spec:{ar:'أسنان عام',en:'general dentistry'},
+       hours:{ar:'10:00 ص إلى 6:00 م',en:'10am to 6pm'},
        ar:{name:'د. سارة العتيبي',line:'د. سارة العتيبي، أسنان عام. دوامها الأحد إلى الخميس، من 10:00 ص إلى 6:00 م. تحب أحجز لك عندها؟'},
        en:{name:'Dr. Sara Al-Otaibi',line:'Dr. Sara Al-Otaibi, general dentistry. She is in Sunday to Thursday, 10am to 6pm. Shall I book you with her?'}},
       {keys:['خالد','khaled','الحربي','harbi'], specKey:'ortho', dept:'dental', daysIdx:[1,3],
        spec:{ar:'تقويم الأسنان',en:'orthodontics'},
+       hours:{ar:'4:00 م إلى 9:00 م',en:'4pm to 9pm'},
        ar:{name:'د. خالد الحربي',line:'د. خالد الحربي، تقويم الأسنان. دوامه الاثنين والأربعاء، من 4:00 م إلى 9:00 م. تحب أحجز لك عنده؟'},
        en:{name:'Dr. Khaled Al-Harbi',line:'Dr. Khaled Al-Harbi, orthodontics. He is in Monday and Wednesday, 4pm to 9pm. Shall I book you with him?'}},
-      {keys:['منى','mona','الشهري','shehri'], specKey:'skin', dept:'skin', daysIdx:[6,2],
+      {keys:['منى','mona','الشهري','shehri'], specKey:'skin', dept:'skin', g:'f', daysIdx:[6,2],
        spec:{ar:'جلدية وتجميل',en:'dermatology and aesthetics'},
+       hours:{ar:'12:00 م إلى 7:00 م',en:'12pm to 7pm'},
        ar:{name:'د. منى الشهري',line:'د. منى الشهري، جلدية وتجميل. دوامها السبت والثلاثاء، من 12:00 م إلى 7:00 م. تحب أحجز لك عندها؟'},
        en:{name:'Dr. Mona Al-Shehri',line:'Dr. Mona Al-Shehri, dermatology and aesthetics. She is in Saturday and Tuesday, 12pm to 7pm. Shall I book you with her?'}},
       {keys:['عبدالله','abdullah','القحطاني','qahtani'], specKey:'peds', dept:'peds', daysIdx:[0,1,2,3,4],
        spec:{ar:'أطفال',en:'pediatrics'},
+       hours:{ar:'9:00 ص إلى 2:00 م',en:'9am to 2pm'},
        ar:{name:'د. عبدالله القحطاني',line:'د. عبدالله القحطاني، أطفال. دوامه الأحد إلى الخميس، من 9:00 ص إلى 2:00 م. تحب أحجز لك عنده؟'},
-       en:{name:'Dr. Abdullah Al-Qahtani',line:'Dr. Abdullah Al-Qahtani, pediatrics. He is in Sunday to Thursday, 9am to 2pm. Shall I book you with him?'}}
+       en:{name:'Dr. Abdullah Al-Qahtani',line:'Dr. Abdullah Al-Qahtani, pediatrics. He is in Sunday to Thursday, 9am to 2pm. Shall I book you with him?'}},
+      {keys:['فهد','fahd','العسيري','aseeri'], specKey:'internal', dept:'internal', daysIdx:[0,1,2,3,4],
+       spec:{ar:'باطنة عامة',en:'internal medicine'},
+       hours:{ar:'9:00 ص إلى 5:00 م',en:'9am to 5pm'},
+       ar:{name:'د. فهد العسيري',line:'د. فهد العسيري، باطنة عامة. دوامه الأحد إلى الخميس، من 9:00 ص إلى 5:00 م. تحب أحجز لك عنده؟'},
+       en:{name:'Dr. Fahd Al-Aseeri',line:'Dr. Fahd Al-Aseeri, internal medicine. He is in Sunday to Thursday, 9am to 5pm. Shall I book you with him?'}},
+      {keys:['بدر','badr','العنزي','anazi'], specKey:'bones', dept:'ortho', daysIdx:[0,2,4],
+       spec:{ar:'جراحة العظام',en:'orthopedic surgery'},
+       hours:{ar:'10:00 ص إلى 6:00 م',en:'10am to 6pm'},
+       ar:{name:'د. بدر العنزي',line:'د. بدر العنزي، جراحة العظام. دوامه الأحد والثلاثاء والخميس، من 10:00 ص إلى 6:00 م. تحب أحجز لك عنده؟'},
+       en:{name:'Dr. Badr Al-Anazi',line:'Dr. Badr Al-Anazi, orthopedic surgery. He is in Sunday, Tuesday and Thursday, 10am to 6pm. Shall I book you with him?'}},
+      {keys:['نورة','noura','الدوسري','dosari'], specKey:'obgyn', dept:'obgyn', g:'f', daysIdx:[6,1,3],
+       spec:{ar:'نساء وولادة',en:'obstetrics and gynecology'},
+       hours:{ar:'10:00 ص إلى 6:00 م',en:'10am to 6pm'},
+       ar:{name:'د. نورة الدوسري',line:'د. نورة الدوسري، نساء وولادة. دوامها السبت والاثنين والأربعاء، من 10:00 ص إلى 6:00 م. تحب أحجز لك عندها؟'},
+       en:{name:'Dr. Noura Al-Dosari',line:'Dr. Noura Al-Dosari, obstetrics and gynecology. She is in Saturday, Monday and Wednesday, 10am to 6pm. Shall I book you with her?'}},
+      {keys:['سلطان','sultan','الغامدي','ghamdi'], specKey:'ent', dept:'ent', daysIdx:[0,2,4],
+       spec:{ar:'أنف وأذن وحنجرة',en:'ear, nose and throat'},
+       hours:{ar:'4:00 م إلى 9:00 م',en:'4pm to 9pm'},
+       ar:{name:'د. سلطان الغامدي',line:'د. سلطان الغامدي، أنف وأذن وحنجرة. دوامه الأحد والثلاثاء والخميس، من 4:00 م إلى 9:00 م. تحب أحجز لك عنده؟'},
+       en:{name:'Dr. Sultan Al-Ghamdi',line:'Dr. Sultan Al-Ghamdi, ear, nose and throat. He is in Sunday, Tuesday and Thursday, 4pm to 9pm. Shall I book you with him?'}},
+      {keys:['ريم','reem','السبيعي','subaie'], specKey:'eye', dept:'eye', g:'f', daysIdx:[6,0,1,2,3],
+       spec:{ar:'عيون',en:'ophthalmology'},
+       hours:{ar:'9:00 ص إلى 3:00 م',en:'9am to 3pm'},
+       ar:{name:'د. ريم السبيعي',line:'د. ريم السبيعي، عيون. دوامها السبت إلى الأربعاء، من 9:00 ص إلى 3:00 م. تحب أحجز لك عندها؟'},
+       en:{name:'Dr. Reem Al-Subaie',line:'Dr. Reem Al-Subaie, ophthalmology. She is in Saturday to Wednesday, 9am to 3pm. Shall I book you with her?'}},
+      {keys:['ماجد','majed','الشمري','shammari'], specKey:'cardio', dept:'cardio', daysIdx:[0,1,3],
+       spec:{ar:'قلب',en:'cardiology'},
+       hours:{ar:'11:00 ص إلى 7:00 م',en:'11am to 7pm'},
+       ar:{name:'د. ماجد الشمري',line:'د. ماجد الشمري، قلب. دوامه الأحد والاثنين والأربعاء، من 11:00 ص إلى 7:00 م. تحب أحجز لك عنده؟'},
+       en:{name:'Dr. Majed Al-Shammari',line:'Dr. Majed Al-Shammari, cardiology. He is in Sunday, Monday and Wednesday, 11am to 7pm. Shall I book you with him?'}},
+      {keys:['تركي','turki','المطيري','mutairi'], specKey:'uro', dept:'uro', daysIdx:[2,4,6],
+       spec:{ar:'مسالك بولية',en:'urology'},
+       hours:{ar:'3:00 م إلى 9:00 م',en:'3pm to 9pm'},
+       ar:{name:'د. تركي المطيري',line:'د. تركي المطيري، مسالك بولية. دوامه الثلاثاء والخميس والسبت، من 3:00 م إلى 9:00 م. تحب أحجز لك عنده؟'},
+       en:{name:'Dr. Turki Al-Mutairi',line:'Dr. Turki Al-Mutairi, urology. He is in Tuesday, Thursday and Saturday, 3pm to 9pm. Shall I book you with him?'}},
+      {keys:['هدى','huda','الزهراني','zahrani'], specKey:'nutri', dept:'nutri', g:'f', daysIdx:[1,3],
+       spec:{ar:'تغذية علاجية',en:'clinical nutrition'},
+       hours:{ar:'10:00 ص إلى 4:00 م',en:'10am to 4pm'},
+       ar:{name:'أ. هدى الزهراني',line:'أ. هدى الزهراني، تغذية علاجية. دوامها الاثنين والأربعاء، من 10:00 ص إلى 4:00 م. تحب أحجز لك عندها؟'},
+       en:{name:'Huda Al-Zahrani',line:'Huda Al-Zahrani, clinical nutrition. She is in Monday and Wednesday, 10am to 4pm. Shall I book you with her?'}},
+      {keys:['لينا','lina','الحمدان','hamdan'], specKey:'psych', dept:'psych', g:'f', daysIdx:[0,2,4],
+       spec:{ar:'صحة نفسية',en:'mental health'},
+       hours:{ar:'5:00 م إلى 9:00 م',en:'5pm to 9pm'},
+       ar:{name:'د. لينا الحمدان',line:'د. لينا الحمدان، صحة نفسية. دوامها الأحد والثلاثاء والخميس، من 5:00 م إلى 9:00 م. تحب أحجز لك عندها؟'},
+       en:{name:'Dr. Lina Al-Hamdan',line:'Dr. Lina Al-Hamdan, mental health. She is in Sunday, Tuesday and Thursday, 5pm to 9pm. Shall I book you with her?'}}
     ],
     services:[
       {dept:'dental',ar:'كشف عام',en:'general check-up',price:100,keys:['كشف','فحص','check','consult']},
@@ -605,11 +654,15 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   function docLine(d){ return d[L].line; }
   function avail(d,day){
     var di=day?day.i:new Date().getDay();
-    var nm=DAYS[di][L], hours=d[L].hours;
-    if(d.daysIdx.indexOf(di)>-1) return fmt(t.thatDay,{d:d[L].name,day:nm,h:hours});
-    var next=null;
+    var nm=DAYS[di][L], hrs=d.hours?d.hours[L]:'', fem=(d.g==='f');
+    if(d.daysIdx.indexOf(di)>-1){
+      return L==='ar' ? d[L].name+' '+(fem?'تداوم':'يداوم')+' '+nm+'، من '+hrs+'.'
+                      : d[L].name+' is in on '+nm+', '+hrs+'.';
+    }
+    var next='';
     for(var k=1;k<=7;k++){ var c=(di+k)%7; if(d.daysIdx.indexOf(c)>-1){ next=DAYS[c][L]; break; } }
-    return fmt(t.notThatDay,{d:d[L].name,day:nm,next:next||''});
+    if(L==='ar') return d[L].name+' ما '+(fem?'تداوم':'يداوم')+' '+nm+'. أقرب يوم '+(fem?'لها':'له')+' '+next+'، من '+hrs+'.';
+    return d[L].name+' is not in on '+nm+'. The nearest day is '+next+', '+hrs+'.';
   }
   function svcPrice(sv){
     return L==='ar' ? sv.ar+' '+money(sv.price)+'. السعر تقديري ويتأكد بعد الكشف.'
@@ -744,7 +797,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       pending=null; setStatus('st_confirmed','c'); beat('✓',t.beatConfirm,t.beatConfirmB,true);
       return {reply:t.confirmed};
     }
-    if(has(/طارئ|طوارئ|نزيف|وجع|تورم|اسعاف|(^|\s)الم(\s|$)|الم شديد|emergency|bleeding|swelling|severe pain/)) return {reply:C('emergency')};
+    if(has(/طارئ|طوارئ|نزيف|تورم|اسعاف|الم شديد|الم قوي|الم فظيع|الم ما يوقف|emergency|bleeding|swelling|severe pain/)) return {reply:C('emergency')};
     if(has(/الغاء|الغي|الغوا|cancel/)){
       if(rowIdx>=0){ pending=null; changing=false; return {reply:fmt(t.cancelled,{t:time}), mode:'cancelled'}; }
       return {reply:C('cancel'), chips:[t.chips[2]]};
@@ -761,11 +814,18 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     var priceAboutService=e.docBySpec&&!e.docByName&&wantPrice&&e.service&&!doctorWord;
     var deptHit=null;
     for(var di=0;di<DEPTS.length;di++){ if(hasAny(x,DEPTS[di].kw)){ deptHit=DEPTS[di]; break; } }
-    if(deptHit&&!doctorWord&&!e.service&&!wantBook&&!wantPrice){
-      var dsv=deptServices(deptHit.k);
-      var dl=dsv.map(function(sv){return sv[L]+' '+money(sv.price);}).join(L==='ar'?'، ':', ');
-      return {reply:fmt(t.deptIntro,{d:deptHit[L],list:dl}), chips:dsv.map(function(sv){return sv[L];})};
+    function deptDocLine(k){
+      var list=CLINIC.doctors.filter(function(v){return v.dept===k;});
+      if(!list.length) return '';
+      return list.map(function(v){return v[L].name;}).join(L==='ar'?' و':' and ')+'. ';
     }
+    function deptAnswer(dh){
+      var dsv=deptServices(dh.k);
+      var dl=dsv.map(function(sv){return sv[L]+' '+money(sv.price);}).join(L==='ar'?'، ':', ');
+      return {reply:deptDocLine(dh.k)+fmt(t.deptIntro,{d:dh[L],list:dl}), chips:dsv.map(function(sv){return sv[L];})};
+    }
+    if(deptHit&&!doctorWord&&!e.service&&!wantPrice) return deptAnswer(deptHit);
+    if(deptHit&&!e.doctor&&!e.service&&!wantPrice) return deptAnswer(deptHit);
     if(e.doctor&&!priceAboutService&&!(e.service&&!doctorWord)){
       var d=e.doctor;
       if(wantBook){
