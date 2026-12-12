@@ -47,8 +47,9 @@ h1{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:clamp(1.45rem,3.2v
 .card-h .reset:hover{color:var(--ink);border-color:var(--acc)}
 .depts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel-2)}
 .depts button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:.66rem;line-height:1.2;cursor:pointer;transition:border-color .2s,color .2s}
-.depts button .ic{display:flex;align-items:center;justify-content:center;width:22px;height:22px;color:var(--acc)}
-.depts button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.depts button .ic{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;color:var(--acc);transition:transform .2s}
+.depts button:hover .ic{transform:translateY(-1px)}
+.depts button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .depts button:hover{border-color:var(--acc);color:var(--ink)}
 @media(max-width:720px){.depts{grid-template-columns:repeat(3,1fr);gap:5px;padding:8px}}
 .chat{height:520px;overflow-y:auto;padding:16px 14px 10px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
@@ -214,23 +215,24 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     nutri:'<path d="M12 8.2c2.9 0 5.8 2.2 5.8 6 0 3.3-2.6 6-5.8 6s-5.8-2.7-5.8-6c0-3.8 2.9-6 5.8-6z"/><path d="M12 8.2V5.2"/><path d="M12 5.2c1.8-1.8 3.6-1.6 3.6-1.6s-.2 2-2 2.6"/>',
     psych:'<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>'
   };
+  function hexA(h,a){ if(!h) return 'rgba(255,255,255,'+a+')'; var v=h.replace('#',''); if(v.length===3){ v=v[0]+v[0]+v[1]+v[1]+v[2]+v[2]; } var n=parseInt(v,16); return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')'; }
   function deptIcon(k){
     var d=ICON[k]; if(!d) return '';
     return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+d+'</svg>';
   }
   var DEPTS=[
-    {k:'dental', days:[0,1,2,3,4], open:[10,21],  ar:'أسنان', en:'Dentistry', kw:['اسنان','سن','ضرس','تقويم','حشو','تنظيف','tooth','teeth','dental','braces']},
-    {k:'skin', days:[2,6], open:[12,19],svc:[['كشف جلدية','dermatology consultation',150],['تنظيف بشرة','skin cleansing',300],['جلسة ليزر','laser session',600]],    ar:'جلدية', en:'Dermatology', kw:['جلد','بشره','طفح','حكه','حبوب','شعر','تساقط','skin','rash','acne','hair']},
-    {k:'peds', days:[0,1,2,3,4], open:[9,14],svc:[['كشف أطفال','pediatric consultation',120],['تطعيم','vaccination',80],['متابعة نمو','growth follow-up',100]],    ar:'أطفال', en:'Pediatrics', kw:['اطفال','طفل','ابني','بنتي','رضيع','حراره','تطعيم','child','kid','baby','fever']},
-    {k:'obgyn', days:[6,1,3], open:[10,18],svc:[['كشف نساء','OB-GYN consultation',200],['سونار','ultrasound',250],['متابعة حمل','pregnancy follow-up',180]],   ar:'نساء وولادة', en:'OB-GYN', kw:['نساء','ولاده','حمل','دوره','pregnancy','gynecology']},
-    {k:'internal', days:[0,1,2,3,4], open:[9,17],svc:[['كشف باطنة','internal consultation',150],['تحاليل','lab work',200],['متابعة سكر','diabetes follow-up',120]], ar:'باطنة', en:'Internal medicine', kw:['باطنه','سكر','ضغط','معده','بطن','تعب','stomach','diabetes','pressure']},
-    {k:'ortho', days:[0,2,4], open:[10,18],svc:[['كشف عظام','orthopedic consultation',180],['أشعة','X-ray',150],['جلسة علاج طبيعي','physiotherapy session',200]],   ar:'عظام', en:'Orthopedics', kw:['عظام','ظهر','ركبه','كتف','كسر','مفصل','back','knee','fracture','bone']},
-    {k:'ent', days:[0,2,4], open:[16,21],svc:[['كشف أنف وأذن','ENT consultation',160],['تنظيف أذن','ear cleaning',120],['منظار','endoscopy',300]],     ar:'أنف وأذن وحنجرة', en:'ENT', kw:['اذن','انف','حلق','زكام','جيوب','ear','nose','throat','sinus']},
-    {k:'eye', days:[6,0,1,2,3], open:[9,15],svc:[['كشف عيون','eye consultation',150],['قياس نظر','vision test',80],['فحص شبكية','retina check',250]],     ar:'عيون', en:'Ophthalmology', kw:['عين','عيون','نظر','رؤيه','eye','eyes','vision']},
-    {k:'cardio', days:[0,1,3], open:[11,19],svc:[['كشف قلب','cardiology consultation',250],['تخطيط قلب','ECG',150],['إيكو','echocardiogram',300]],  ar:'قلب', en:'Cardiology', kw:['قلب','صدر','نبض','ضربات','heart','chest','palpitations']},
-    {k:'uro', days:[2,4,6], open:[15,21],svc:[['كشف مسالك','urology consultation',180],['سونار مسالك','urinary ultrasound',200],['تحليل بول','urine test',60]],     ar:'مسالك', en:'Urology', kw:['مسالك','بول','كلي','حصوه','urine','kidney','urology']},
-    {k:'nutri', days:[1,3], open:[10,16],svc:[['استشارة تغذية','nutrition consultation',150],['خطة غذائية','meal plan',250],['متابعة','follow-up',100]],   ar:'تغذية', en:'Nutrition', kw:['تغذيه','وزن','دايت','سمنه','نحافه','diet','weight','nutrition']},
-    {k:'psych', days:[0,2,4], open:[17,21],svc:[['جلسة نفسية','therapy session',300],['استشارة أولى','first consultation',200],['متابعة','follow-up',250]],   ar:'صحة نفسية', en:'Mental health', kw:['نفسي','قلق','اكتئاب','توتر','نوم','anxiety','depression','stress']}
+    {k:'dental', c:'#5B8DEF', days:[0,1,2,3,4], open:[10,21],  ar:'أسنان', en:'Dentistry', kw:['اسنان','سن','ضرس','تقويم','حشو','تنظيف','tooth','teeth','dental','braces']},
+    {k:'skin', c:'#E08A5B', days:[2,6], open:[12,19],svc:[['كشف جلدية','dermatology consultation',150],['تنظيف بشرة','skin cleansing',300],['جلسة ليزر','laser session',600]],    ar:'جلدية', en:'Dermatology', kw:['جلد','بشره','طفح','حكه','حبوب','شعر','تساقط','skin','rash','acne','hair']},
+    {k:'peds', c:'#E5B44A', days:[0,1,2,3,4], open:[9,14],svc:[['كشف أطفال','pediatric consultation',120],['تطعيم','vaccination',80],['متابعة نمو','growth follow-up',100]],    ar:'أطفال', en:'Pediatrics', kw:['اطفال','طفل','ابني','بنتي','رضيع','حراره','تطعيم','child','kid','baby','fever']},
+    {k:'obgyn', c:'#C56BA8', days:[6,1,3], open:[10,18],svc:[['كشف نساء','OB-GYN consultation',200],['سونار','ultrasound',250],['متابعة حمل','pregnancy follow-up',180]],   ar:'نساء وولادة', en:'OB-GYN', kw:['نساء','ولاده','حمل','حامل','دوره','pregnancy','pregnant','gynecology']},
+    {k:'internal', c:'#4FB3A5', days:[0,1,2,3,4], open:[9,17],svc:[['كشف باطنة','internal consultation',150],['تحاليل','lab work',200],['متابعة سكر','diabetes follow-up',120]], ar:'باطنة', en:'Internal medicine', kw:['باطنه','سكر','ضغط','معده','بطن','تعب','stomach','diabetes','pressure']},
+    {k:'ortho', c:'#9A8CE0', days:[0,2,4], open:[10,18],svc:[['كشف عظام','orthopedic consultation',180],['أشعة','X-ray',150],['جلسة علاج طبيعي','physiotherapy session',200]],   ar:'عظام', en:'Orthopedics', kw:['عظام','ظهر','ركبه','كتف','كسر','مفصل','back','knee','fracture','bone']},
+    {k:'ent', c:'#54A8D6', days:[0,2,4], open:[16,21],svc:[['كشف أنف وأذن','ENT consultation',160],['تنظيف أذن','ear cleaning',120],['منظار','endoscopy',300]],     ar:'أنف وأذن وحنجرة', en:'ENT', kw:['اذن','انف','حلق','زكام','جيوب','ear','nose','throat','sinus']},
+    {k:'eye', c:'#6FA8DC', days:[6,0,1,2,3], open:[9,15],svc:[['كشف عيون','eye consultation',150],['قياس نظر','vision test',80],['فحص شبكية','retina check',250]],     ar:'عيون', en:'Ophthalmology', kw:['عين','عيون','نظر','رؤيه','eye','eyes','vision']},
+    {k:'cardio', c:'#E0687A', days:[0,1,3], open:[11,19],svc:[['كشف قلب','cardiology consultation',250],['تخطيط قلب','ECG',150],['إيكو','echocardiogram',300]],  ar:'قلب', en:'Cardiology', kw:['قلب','صدر','نبض','ضربات','heart','chest','palpitations']},
+    {k:'uro', c:'#4FB6C8', days:[2,4,6], open:[15,21],svc:[['كشف مسالك','urology consultation',180],['سونار مسالك','urinary ultrasound',200],['تحليل بول','urine test',60]],     ar:'مسالك', en:'Urology', kw:['مسالك','بول','كلي','حصوه','urine','kidney','urology']},
+    {k:'nutri', c:'#68B36B', days:[1,3], open:[10,16],svc:[['استشارة تغذية','nutrition consultation',150],['خطة غذائية','meal plan',250],['متابعة','follow-up',100]],   ar:'تغذية', en:'Nutrition', kw:['تغذيه','وزن','دايت','سمنه','نحافه','diet','weight','nutrition']},
+    {k:'psych', c:'#8E7CC3', days:[0,2,4], open:[17,21],svc:[['جلسة نفسية','therapy session',300],['استشارة أولى','first consultation',200],['متابعة','follow-up',250]],   ar:'صحة نفسية', en:'Mental health', kw:['نفسي','قلق','اكتئاب','توتر','نوم','anxiety','depression','stress']}
   ];
   var CLINIC={
     name:{ar:'عيادة سدرة',en:'Sedra Clinic'},
@@ -330,7 +332,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       {dept:'dental',ar:'خلع سن',en:'extraction',price:400,keys:['خلع','extraction','pull']},
       {dept:'dental',ar:'تبييض',en:'whitening',price:900,keys:['تبييض','whitening']},
       {dept:'dental',ar:'استشارة تقويم',en:'orthodontic consultation',price:150,keys:['تقويم','orthodont']},
-      {dept:'skin',ar:'جلسة جلدية',en:'dermatology session',price:300,keys:['جلدية','بشرة','skin','derma']}
+      {dept:'skin',ar:'جلسة جلدية',en:'dermatology session',price:300,keys:['جلسة جلدية','بشرة','skin','derma']}
     ]
   };
 
@@ -349,7 +351,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       sub:'اكتب رسالة كما لو كنت مريضاً. شاهد الرد، والحجز وهو يُكتب في الجدول، والتذكير وهو ينطلق.',
       disclaim1:'عرض توضيحي: الردود جاهزة مسبقاً، وليست رقماً حياً. التشغيل الفعلي يحتاج ربط رقم واتساب وتقويم حقيقيين.',
       disclaim2:'Illustrated demo: replies are pre-written, not a live number. Real use needs a WhatsApp number and a calendar connected.',
-      clinicName:'عيادة سدرة', clinicStatus:'رقم توضيحي', namedTag:'نموذج توضيحي · الأطباء والأسعار أمثلة', docTitle:'نموذج حجز', live:'يعمل', placeholder:'اكتب رسالتك…', send:'إرسال',
+      clinicName:'عيادة سدرة', clinicStatus:'رقم توضيحي · نموذج', namedTag:'نموذج توضيحي · الأطباء والأسعار أمثلة', docTitle:'نموذج حجز', live:'نموذج', placeholder:'اكتب رسالتك…', send:'إرسال',
       reset:'ابدأ من جديد', sheetTitle:'الجدول المشترك', sheetTag:'عرض توضيحي', sheetTag2:'عرض توضيحي', mbeatTitle:'وصل إلى الجدول',
       colTime:'الوقت', colService:'الخدمة', colStatus:'الحالة', empty:'لا حجوزات بعد. اكتب رسالة في المحادثة.', endTag:'عرض توضيحي',
       langLabel:'EN', dir:'rtl',
@@ -373,12 +375,12 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       cancelled:'تم إلغاء موعدك {t}. لو تحب وقتاً ثانياً، اكتب «أبغى موعد».',
       unavailable:'ما عندي {t}. المتاح {slots}. أي وقت يناسبك؟',
       takenSlot:'{t} محجوز. المتاح {slots}.',
-      noSlots:'ما فيه أوقات فاضية في الأيام القريبة. أقدر أفتح لك يوماً أبعد لو تحب.', noTomorrowOffer:'مفيش أوقات فاضية غداً. أقرب وقت متاح {t}. أحجزه لك؟', nearestOffer:'أقرب وقت متاح {t}. أحجزه لك؟', dayAfter:'بعد غداً', deptClosed:'قسم {d} مقفول يوم {day}. أقرب يوم شغال {next}، من {from} إلى {to}.', thatDaySlots:'{day}: {slots}. أي وقت يناسبك؟',
-      okNo:'تمام. تحب أساعدك في شيء ثاني؟', deptIntro:'قسم {d}. الخدمات والأسعار: {list}. اختر الخدمة لتحجز.', deptPick:'أي قسم يناسبك؟', bookOffer:'تحب أحجز لك عند {d}؟', tomorrowOk:'تمام. دي الأوقات المتاحة:',
+      noSlots:'ما فيه أوقات فاضية في الأيام القريبة. أقدر أفتح لك يوماً أبعد لو تحب.', noTomorrowOffer:'مفيش أوقات فاضية غداً. أقرب وقت متاح {t}. أحجزه لك؟', nearestOffer:'أقرب وقت متاح {t}. أحجزه لك؟', dayAfter:'بعد غداً', deptClosed:'قسم {d} مقفول يوم {day}. أقرب يوم شغال {next}، من {from} إلى {to}.', thatDaySlots:'{day}: {slots}. أي وقت يناسبك؟', dayAtSlots:'{day}: {slots}. أي وقت يناسبك؟', confirmHour:'تقصد {t}؟', datePast:'التاريخ ده فات. أي يوم يناسبك؟', askDate:'التاريخ ده مش واضح عندي. اكتبه كده: ٢٥ ديسمبر، الساعة ١١ ص.', outsideHours:'قسم {d} يفتح من {from} إلى {to}. اختار وقت داخل المواعيد.',
+      okNo:'تمام. تحب أساعدك في شيء ثاني؟', deptIntro:'قسم {d}. الخدمات والأسعار: {list}. اختر الخدمة لتحجز.', deptPick:'أي قسم يناسبك؟', whichCancel:'عندك أكثر من حجز. أي واحد تلغي؟', askDeptPrice:'أي قسم تحب تعرف أسعاره؟ كل قسم له خدماته وأسعاره.', deptPrices:'أسعار قسم {d}: {list}. السعر تقديري ويتأكد بعد الكشف.', bookOffer:'تحب أحجز لك عند {d}؟', tomorrowOk:'تمام. دي الأوقات المتاحة:',
       offer:'أقدر أحجز لك الحين إذا تحب.', notThatDay:'{d} ما يداوم {day}. أقرب يوم له {next}.', thatDay:'{d} يداوم {day}، من {h}.',
       beatCancel:'أُلغي الحجز', beatCancelB:'الصف اختفى من الجدول.',
       beatBook:'كُتب الحجز في الجدول', beatBookB:'صف جديد ظهر في الجدول، دون أن يكتبه أحد.',
-      beatRemind:'انطلق التذكير', beatRemindB:'قبل الموعد بـ24 ساعة، على نفس رقم المحادثة.',
+      beatRemind:'انطلق التذكير', beatRemindB:'قبل الموعد بـ24 ساعة، على نفس رقم المحادثة.', beatRemindB2:'قبل الموعد بساعتين، على نفس رقم المحادثة.',
       beatConfirm:'أكّد المريض', beatConfirmB:'الحالة تغيّرت في الجدول تلقائياً.',
       jump:'بعد 24 ساعة · تسريع', jump2:'بعد ساعتين · تسريع', now:'الآن',
       dayToday:'اليوم', dayTomorrow:'غداً',
@@ -389,7 +391,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       sub:'Type a message as if you were a patient. See the reply, the booking landing in the sheet, and the reminder firing.',
       disclaim1:'Illustrated demo: replies are pre-written, not a live number. Real use needs a WhatsApp number and a calendar connected.',
       disclaim2:'Illustrated demo: replies are pre-written, not a live number. Real use needs a WhatsApp number and a calendar connected.',
-      clinicName:'Sedra Clinic', clinicStatus:'Illustrative number', namedTag:'illustrative model · doctors and prices are examples', docTitle:'booking model', live:'live', placeholder:'Type your message…', send:'Send',
+      clinicName:'Sedra Clinic', clinicStatus:'illustrative number · demo', namedTag:'illustrative model · doctors and prices are examples', docTitle:'booking model', live:'demo', placeholder:'Type your message…', send:'Send',
       sheetTitle:'Shared sheet', sheetTag:'Illustrated demo', sheetTag2:'Illustrated demo', mbeatTitle:'It reached the sheet',
       colTime:'Time', colService:'Service', colStatus:'Status', empty:'No bookings yet. Type a message in the chat.', endTag:'Illustrated demo',
       langLabel:'عربي', dir:'ltr',
@@ -413,12 +415,12 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       cancelled:'Your {t} appointment is cancelled. If you want another time, type "book me".',
       unavailable:'I do not have {t}. I have {slots}. Which suits you?',
       takenSlot:'{t} is taken. I have {slots}.',
-      noSlots:'Nothing free in the next few days. I can open a later day if you like.', noTomorrowOffer:'Nothing free tomorrow. The nearest opening is {t}. Shall I book it?', nearestOffer:'The nearest opening is {t}. Shall I book it?', dayAfter:'the day after tomorrow', deptClosed:'{d} is closed on {day}. The nearest working day is {next}, {from} to {to}.', thatDaySlots:'{day}: {slots}. Which suits you?',
-      okNo:'Fine. Anything else I can help with?', deptIntro:'{d}. Services and prices: {list}. Pick a service to book.', deptPick:'Which department do you need?', bookOffer:'Shall I book you with {d}?', tomorrowOk:'Sure. These are the open times:',
+      noSlots:'Nothing free in the next few days. I can open a later day if you like.', noTomorrowOffer:'Nothing free tomorrow. The nearest opening is {t}. Shall I book it?', nearestOffer:'The nearest opening is {t}. Shall I book it?', dayAfter:'the day after tomorrow', deptClosed:'{d} is closed on {day}. The nearest working day is {next}, {from} to {to}.', thatDaySlots:'{day}: {slots}. Which suits you?', dayAtSlots:'{day}: {slots}. Which suits you?', confirmHour:'You mean {t}?', datePast:'That date has passed. Which day suits you?', askDate:'I could not pin that date down. Write it like 25 December, 11 am.', outsideHours:'{d} opens {from} to {to}. Pick a time inside those hours.',
+      okNo:'Fine. Anything else I can help with?', deptIntro:'{d}. Services and prices: {list}. Pick a service to book.', deptPick:'Which department do you need?', whichCancel:'You have more than one booking. Which one should I cancel?', askDeptPrice:'Which department do you want prices for? Each has its own services.', deptPrices:'{d} prices: {list}. Indicative, confirmed after the examination.', bookOffer:'Shall I book you with {d}?', tomorrowOk:'Sure. These are the open times:',
       offer:'I can book you now if you like.', notThatDay:'{d} is not in on {day}. The nearest day is {next}.', thatDay:'{d} is in on {day}, {h}.',
       beatCancel:'Booking cancelled', beatCancelB:'The row is gone from the sheet.',
       beatBook:'Booking written to the sheet', beatBookB:'A new row appeared in the sheet, with nobody typing it.',
-      beatRemind:'Reminder fired', beatRemindB:'24 hours before the appointment, on the same conversation.',
+      beatRemind:'Reminder fired', beatRemindB:'24 hours before the appointment, on the same conversation.', beatRemindB2:'two hours before the appointment, on the same conversation.',
       beatConfirm:'Patient confirmed', beatConfirmB:'The status changed in the sheet on its own.',
       jump:'+24 hours · time compressed', jump2:'+2 hours · time compressed', now:'now',
       dayToday:'today', dayTomorrow:'tomorrow',
@@ -436,7 +438,11 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     if(!plusEnc) v=v.replace(/\+/g,' ');     /* '+' is a space unless the link meant a real plus */
     v=v.replace(/^(%20)+/i,'').replace(/(%20)+$/i,'');
     v=String(v).replace(/[\u0000-\u001F\u007F]/g,' ').replace(/\s+/g,' ').trim();
-    return v?v.slice(0,60):'';
+    v=v.slice(0,60).trim();
+    var letters=(v.match(/[\u0621-\u064Aa-zA-Z]/g)||[]).length;
+    var junk=/\d{4,}|https?:|www\.|@|\/|\\/.test(v);
+    if(v.length<2||letters<3||junk||letters/v.length<0.5) return '';
+    return v;
   })();
   function greetText(){ return NAMED ? fmt(t.greetNamed,{c:esc(NAMED)}) : t.greet; }
   function disclaimText(){ return NAMED ? t.disclaimNamed : t.disclaim1; }
@@ -513,13 +519,16 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     });
   }
   function esc(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-  function cancelRow(){
+  function cancelRow(atLabel){
     bookSeq++;
     clearBeats();
     var rows=sheet.querySelectorAll('.row:not(.hd)'), rowsM=sheetM.querySelectorAll('.row:not(.hd)');
     [rows,rowsM].forEach(function(list){
       if(list.length){
-        var el=list[list.length-1], c=el.querySelector('.t');
+        var el=null;
+        if(atLabel){ for(var q=0;q<list.length;q++){ var cc=list[q].querySelector('.t'); if(cc&&cc.textContent===atLabel){ el=list[q]; break; } } }
+        if(!el) el=list[list.length-1];
+        var c=el.querySelector('.t');
         if(c){ var i=taken.indexOf(c.textContent); if(i>-1) taken.splice(i,1); }
         el.remove();
       }
@@ -591,6 +600,9 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       var b=document.createElement('button');
       b.type='button';
       var i=document.createElement('span'); i.className='ic'; i.innerHTML=deptIcon(d.k);
+      i.style.color=d.c||'var(--acc)';
+      i.style.background='linear-gradient(150deg,'+hexA(d.c,0.26)+','+hexA(d.c,0.07)+')';
+      i.style.boxShadow='inset 0 0 0 1px '+hexA(d.c,0.28);
       var sp=document.createElement('span'); sp.textContent=d[L];
       b.appendChild(i); b.appendChild(sp);
       b.addEventListener('click',function(){ showDept(d.k); });
@@ -701,15 +713,19 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     SLOTS=[];
     var days=deptDays(curDept), open=deptOpen(curDept);
     var now=new Date();
-    var horizon=7;
-    for(var add=0; add<horizon; add++){
+    for(var add=0; add<10; add++){
       var base=new Date(now.getFullYear(),now.getMonth(),now.getDate()+add);
       if(days.indexOf(base.getDay())<0) continue;
-      var perDay=0;
-      for(var mins=open[0]*60; mins+30<=open[1]*60 && perDay<3; mins+=30){
+      var start=open[0]*60, end=open[1]*60;
+      var marks=[start, Math.round((start+(end-start)*0.34)/30)*30, Math.round((start+(end-start)*0.67)/30)*30, end-60];
+      var used={};
+      for(var mi0=0; mi0<marks.length; mi0++){
+        var mins=marks[mi0];
+        if(mins<start||mins+30>end||used[mins]) continue;
+        used[mins]=1;
         var dt=new Date(base.getFullYear(),base.getMonth(),base.getDate(),0,mins,0,0);
         if(dt.getTime()<now.getTime()+45*60000) continue;
-        SLOTS.push({at:dt, d:add}); perDay++;
+        SLOTS.push({at:dt, d:add});
       }
     }
   }
@@ -721,17 +737,39 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   }
   function allLabels(){ return SLOTS.map(slotLabel); }
   function freeSlots(){ return allLabels().filter(function(v){return taken.indexOf(v)===-1;}); }
-  function slotsText(list){ return list.join(L==='ar'?'، أو ':', '); }
+  function slotsText(list){ var l=list.slice(0,6); return l.join(L==='ar'?'، أو ':', ')+(list.length>6?(L==='ar'?'، وغيرها':' and more'):''); }
   function askTimeMsg(){ var f=freeSlots(); return f.length?fmt(t.askTime,{slots:slotsText(f)}):t.noSlots; }
   function askTimeDocMsg(d){ var f=freeSlots(); return f.length?fmt(t.askTimeDoc,{d:d[L].name,slots:slotsText(f)}):t.noSlots; }
   function remRule(lbl){
     var sl=null;
     for(var i=0;i<SLOTS.length;i++){ if(slotLabel(SLOTS[i])===lbl){ sl=SLOTS[i]; break; } }
+    if(!sl){
+      var mm=lbl.match(/(\d{1,2}):(\d{2})\s*(ص|م)/);
+      if(mm){
+        var hh=parseInt(mm[1],10), mi=parseInt(mm[2],10);
+        if(mm[3]==='م'&&hh<12) hh+=12;
+        if(mm[3]==='ص'&&hh===12) hh=0;
+        var now0=new Date(), off=0;
+        if(lbl.indexOf(t.dayTomorrow)===0) off=1;
+        else if(lbl.indexOf(t.dayAfter||'##')===0) off=2;
+        else if(lbl.indexOf(t.dayToday)!==0){
+          var dm=lbl.match(/(\d{1,2})\s+([^\s]+)/);
+          if(dm){ for(var q=0;q<12;q++){ if(MONTHS.ar[q]===dm[2]||MONTHS.en[q]===dm[2]){ var dt0=new Date(now0.getFullYear(),q,parseInt(dm[1],10)); if(dt0<new Date(now0.getFullYear(),now0.getMonth(),now0.getDate())) dt0.setFullYear(dt0.getFullYear()+1); off=Math.round((new Date(dt0.getFullYear(),dt0.getMonth(),dt0.getDate())-new Date(now0.getFullYear(),now0.getMonth(),now0.getDate()))/86400000); break; } } }
+        }
+        var at=new Date(now0.getFullYear(),now0.getMonth(),now0.getDate()+off,hh,mi,0,0);
+        sl={at:at};
+      }
+    }
     if(!sl) return '24';
     var gap=sl.at.getTime()-Date.now();
     if(gap>24*3600000) return '24';
     if(gap>=2*3600000) return '2';
     return 'now';
+  }
+  function ensureEmpty(){
+    if(sheet.querySelector('.row:not(.hd)')) return;
+    if(!emptyEl){ emptyEl=document.createElement('div'); emptyEl.className='empty'; emptyEl.id='empty'; sheet.appendChild(emptyEl); }
+    emptyEl.textContent=t.empty;
   }
   function seedRows(){
     clearBeats();
@@ -745,54 +783,147 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     if(!sheet.querySelector('.row:not(.hd)') && !sheetM.querySelector('.row:not(.hd)')){ sheetM.innerHTML=''; }
     mbeat.classList.remove('on');
     rowIdx=-1; stage='idle'; service=null; time=null;
+    ensureEmpty();
   }
   function timeSlots(){
     return allLabels().map(function(lbl){
-      var n=norm2(lbl), m=n.match(/(\d{1,2}):(\d{2})/);
-      var h=m?parseInt(m[1],10):0, mi=m?parseInt(m[2],10):0;
-      if(/م|pm/.test(n)&&h<12) h+=12;
+      var n=norm2(lbl), mm=n.match(/(\d{1,2}):(\d{2})/);
+      var h=mm?parseInt(mm[1],10):0, mi=mm?parseInt(mm[2],10):0;
+      var isPm=/\sم$/.test(n)||/\spm$/.test(n);
+      if(isPm&&h<12) h+=12;
       return {label:lbl,h:h,m:mi};
     });
   }
   var NUMWORDS={واحد:1,واحده:1,اثنين:2,اثنتين:2,ثلاثه:3,ثلاث:3,اربعه:4,اربع:4,خمسه:5,خمس:5,سته:6,ست:6,سبعه:7,سبع:7,ثمانيه:8,ثمان:8,تسعه:9,تسع:9,عشره:10,عشر:10};
-  function timeResolve(x){
-    var slots=timeSlots();
-    var bare=x.match(/^(\d{1,2})$/);
-    if(bare&&(stage==='time'||rowIdx>=0)){
-      var n=parseInt(bare[1],10);
-      var free=freeSlots();
-      if(n>=1&&n<=free.length) return {label:free[n-1]};
-      if(n>=4&&n<=9) return {label:n+':00', pretty:n+':00 م', other:true};
-    }
-    var wantD=/غدا|بكره|بكرا|tomorrow/.test(x)?1:(/اليوم|today/.test(x)?0:null);
-    var dfw=dayFind(x), wHint=dfw?DAYS[dfw.i][L]:null;
+
+  var MONTHS={ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+              en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+  var MONALIAS=[['يناير','jan'],['فبراير','feb'],['مارس','mar'],['ابريل','apr'],['مايو','may'],['يونيو','jun'],['يوليو','jul'],['اغسطس','aug'],['سبتمبر','sep'],['اكتوبر','oct'],['نوفمبر','nov'],['ديسمبر','dec']];
+  function parseHM(x){
     var half=/ونص|ونصف|و نص/.test(x);
-    var h=null,mi=null;
-    var m=x.match(/(\d{1,2})(?::(\d{2}))?/);
-    if(m){ h=parseInt(m[1],10); mi=m[2]?parseInt(m[2],10):(half?30:0); }
-    else {
-      var toks=x.split(' ');
-      for(var wi=0;wi<toks.length;wi++){
-        if(NUMWORDS[toks[wi]]!==undefined){ h=NUMWORDS[toks[wi]]; mi=half?30:0; break; }
-        if(/^(احد|اثنا|اثني)عشر$/.test(toks[wi])){ h=12; mi=half?30:0; break; }
-        if(/^(احد|اثنا|اثني)$/.test(toks[wi])){ h=11; mi=half?30:0; break; }
+    var h=null,mi=null,m=null;
+    m=x.match(/الساعه\s*(\d{1,2})(?::(\d{2}))?/);
+    if(!m) m=x.match(/(\d{1,2}):(\d{2})/);
+    if(!m) m=x.match(/(\d{1,2})\s*(ص|م|صباح|مساء|am|pm)/);
+    if(!m) m=x.match(/(?:^|\s)(\d{1,2})(?:\s|$)/);
+    if(m){ h=parseInt(m[1],10); mi=m[2]&&/^\d{2}$/.test(m[2])?parseInt(m[2],10):(half?30:0); }
+    else { var toks=x.split(' ');
+      for(var i=0;i<toks.length;i++){
+        if(NUMWORDS[toks[i]]!==undefined){ h=NUMWORDS[toks[i]]; mi=half?30:0; break; }
+        if(/^(احد|اثنا|اثني)عشر$/.test(toks[i])){ h=12; mi=half?30:0; break; }
+        if(/^(احد|اثنا|اثني)$/.test(toks[i])){ h=11; mi=half?30:0; break; }
       }
     }
-    if(h===null) return null;
+    if(h===null||h>23) return null;
     var pm=/العصر|الظهر|مساء|المغرب|الليل|\bpm\b|(^|\s)م(\s|$)/.test(x);
     var am=/صباح|الصبح|الفجر|\bam\b|(^|\s)ص(\s|$)/.test(x);
     if(pm&&h<12) h+=12;
     if(am&&h===12) h=0;
-    for(var i=0;i<slots.length;i++){
-      if(slots[i].h%12!==h%12||slots[i].m!==mi) continue;
-      if(wHint&&slots[i].label.indexOf(wHint)!==0) continue;
-      if(wantD!==null&&SLOTS[i]&&SLOTS[i].d!==wantD) continue;
-      return {label:slots[i].label};
+    return {h:h%24, mi:mi, explicit:(pm||am)};
+  }
+  function monthFind(x){
+    for(var i=0;i<MONALIAS.length;i++){
+      for(var j=0;j<MONALIAS[i].length;j++){ if(x.indexOf(MONALIAS[i][j])>-1) return i; }
     }
-    var explicit=pm||am||h>12;
+    return null;
+  }
+  function dayNumFind(x){
+    var y=x.replace(/الساعه\s*\d{1,2}(:\d{2})?/g,' ')
+             .replace(/\d{1,2}\s*(بالليل|بالعصر|بالظهر|بالصبح|الصبح|الليل|العصر|الظهر|الفجر|مساء|صباح|الظهر)/g,' ')
+             .replace(/\d{1,2}(:\d{2})?\s*(ص|م|صباح|مساء|am|pm)/g,' ')
+             .replace(/(^|\s)(\d{1,2})(:\d{2})(\s|$)/g,' ');
+    var m=y.match(/(?:^|\s)(\d{1,2})(?:\s|$|،)/);
+    if(!m) return null;
+    var n=parseInt(m[1],10);
+    return (n>=1&&n<=31)?n:null;
+  }
+  function mkLabel(dt,now){
+    var t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var diff=Math.round((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-t0)/86400000);
+    var head = diff===0?t.dayToday:(diff===1?t.dayTomorrow:(diff===2?(t.dayAfter||t.dayTomorrow):DAYS[dt.getDay()][L]));
+    if(diff>=3) return head+' '+dt.getDate()+' '+MONTHS[L][dt.getMonth()];
+    return head;
+  }
+  function dayWord(x){
+    if(/بعد بكره|بعد غد/.test(x)) return {off:2};
+    if(/بكره|غدا|tomorrow/.test(x)) return {off:1};
+    if(/النهارده|اليوم|today/.test(x)) return {off:0};
+    return null;
+  }
+  function dateFind(x){
+    var now=new Date(), t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    if(/\d{1,2}\s*\/\s*\d{1,2}/.test(x)&&!/يناير|فبراير|مارس|ابريل|مايو|يونيو|يوليو|اغسطس|سبتمبر|اكتوبر|نوفمبر|ديسمبر|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/.test(x)) return {ask:true};
+    var wd=dayFind(x);
+    var mon=monthFind(x);
+    var day=dayNumFind(x);
+    var rel=null;
+    var dw=dayWord(x); if(dw) rel=dw.off;
+    else if(/الاسبوع الجاي|بعد اسبوع|next week/.test(x)) rel=7;
+    var dt=null, past=false;
+    if(/الشهر الجاي|بعد شهر|next month/.test(x)){ dt=new Date(t0.getFullYear(),t0.getMonth()+1,t0.getDate()); }
+    else if(/اخر الشهر/.test(x)){ dt=new Date(t0.getFullYear(),t0.getMonth()+1,0); if(dt<t0) dt=new Date(t0.getFullYear(),t0.getMonth()+2,0); }
+    else if(/اول الشهر/.test(x)){ dt=new Date(t0.getFullYear(),t0.getMonth(),1); if(dt<t0) dt=new Date(t0.getFullYear(),t0.getMonth()+1,1); }
+    else if(mon!==null&&day!==null){ dt=new Date(t0.getFullYear(),mon,day); if(dt<t0) dt=new Date(t0.getFullYear()+1,mon,day); }
+    else if(mon!==null){ dt=new Date(t0.getFullYear(),mon,t0.getDate()); if(dt<t0) dt=new Date(t0.getFullYear()+1,mon,t0.getDate()); }
+    else if(day!==null&&wd){
+      var found=null;
+      for(var mm=0;mm<3;mm++){
+        var cand=new Date(t0.getFullYear(),t0.getMonth()+mm,day);
+        if(cand.getDate()!==day) continue;
+        if(cand.getDay()===wd.i&&cand>=t0){ found=cand; break; }
+      }
+      if(!found) return {ask:true};
+      dt=found;
+    }
+    else if(day!==null){ dt=new Date(t0.getFullYear(),t0.getMonth(),day); if(dt<t0) dt=new Date(t0.getFullYear(),t0.getMonth()+1,day); }
+    else if(rel!==null){ dt=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+rel); }
+    else if(wd){ var d0=(wd.i-t0.getDay()+7)%7; if(d0===0&&/الجاي|القادم|next/.test(x)) d0=7; dt=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+d0); }
+    if(!dt) return null;
+    if(dt<t0) past=true;
+    return {date:dt, past:past, label:mkLabel(dt,now)};
+  }
+  function daySlotsOf(wd){
+    return freeSlots().filter(function(v){ return v.indexOf(DAYS[wd][L])===0 || (DAYS[wd][L]===t.dayToday); });
+  }
+
+  function timeResolve(x){
+    var slots=timeSlots();
+    var wantLab=null;
+    if(x.indexOf(norm2(t.dayAfter||''))>-1) wantLab=t.dayAfter;
+    else if(/غدا|بكره|بكرا|tomorrow/.test(x)) wantLab=t.dayTomorrow;
+    else if(/النهارده|اليوم|today/.test(x)) wantLab=t.dayToday;
+    var dfw=dayFind(x), wHint=dfw?DAYS[dfw.i][L]:null;
+    var half=/ونص|ونصف|و نص/.test(x);
+    var hm=parseHM(x);
+    if(!hm) return null;
+    var h=hm.h, mi=hm.mi, explicit=hm.explicit;
+    var found=null;
+    for(var i=0;i<slots.length;i++){
+      if(slots[i].h!==h||slots[i].m!==mi) continue;
+      if(wHint&&slots[i].label.indexOf(wHint)!==0) continue;
+      if(wantLab&&slots[i].label.indexOf(wantLab)!==0) continue;
+      found=slots[i]; break;
+    }
+    if(found) return {label:found.label};
+    if(!explicit){
+      for(var j=0;j<slots.length;j++){
+        if(slots[j].h%12===h%12&&slots[j].m===mi){ if(wHint&&slots[j].label.indexOf(wHint)!==0) continue; return {label:slots[j].label}; }
+      }
+    }
+    var op=deptOpen(curDept), ddays=deptDays(curDept);
+    if(h>=op[0]&&h<op[1]){
+      var cand=null;
+      for(var dd=0;dd<10&&!cand;dd++){
+        var d0=new Date(); d0.setDate(d0.getDate()+dd);
+        if(ddays.indexOf(d0.getDay())<0) continue;
+        var when=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate(),h,mi,0,0);
+        if(when.getTime()<Date.now()+45*60000) continue;
+        cand=when;
+      }
+      if(cand) return {label:mkLabel(cand,new Date())+' '+h12(h*60+mi)};
+    }
     var hh=h%12||12, ap=(h>=12)?'م':'ص';
-    var dayPrefix = wantD===1 ? (L==='ar'?'غداً ':'tomorrow ') : (wantD===0 ? (L==='ar'?'اليوم ':'today ') : '');
-    return {label:dayPrefix+hh+':'+(mi<10?'0':'')+mi+(explicit?' '+ap:''), other:true};
+    return {label:hh+':'+(mi<10?'0':'')+mi+' '+ap, other:true};
   }
   function bookAt(lbl){
     bookSeq++;
@@ -811,7 +942,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     var has=function(re){return re.test(x);};
     var wantBook=has(/احجز|حجز|موعد|book|appointment|reserve|slot|عاوز|عايز|ابغي|ابغى|اريد/);
     var wantPrice=has(/سعر|بكام|بكم|كام|تكلفه|تكلفة|price|cost|fee|how much|كم يكلف|كم السعر|(^|\s)كم(\s|$)/);
-    var wantHours=has(/دوام|مواعيد|متي|امتي|ساعات|وقت العمل|hours|open|closing|close|schedule/);
+    var wantHours=has(/دوام|مواعيد|متي|امتي|ساعات|وقت العمل|اوقات العمل|hours|open|closing|close|schedule/);
     var wantAvail=has(/موجود|متاح|اليوم|بكره|بكره|available|in today|working today|دوامه|دوامها/);
 
     var isYes=/^(ايوه|ايوا|ايه|تمام|تم|ماشي|طيب|يلا|يلاه|يالله|احجز|احجزي|احجزه|احجزلي|اوك|اوكي|اوكيه|ok|okay|yes|yep|اكيد|موافق|ابشر|sure)$/.test(x);
@@ -825,13 +956,13 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       if(pending.type==='time'){
         if(isNo){ pending=null; stage='idle'; return {reply:t.okNo}; }
         if(!timeResolve(x)){
-          var nowd=new Date(), dfx=dayFind(x), isTom=has(/بكره|غدا|tomorrow/), isAft=has(/بعد غد|بعد بكره/);
+          var nowd=new Date(), dfx=dayFind(x), isAft=has(/بعد غد|بعد بكره/), isTom=has(/بكره|غدا|tomorrow/)&&!isAft;
           if(dfx||isTom||isAft){
             var tgt=isTom?new Date(nowd.getFullYear(),nowd.getMonth(),nowd.getDate()+1).getDay():(isAft?new Date(nowd.getFullYear(),nowd.getMonth(),nowd.getDate()+2).getDay():dfx.i);
             if(deptDays(curDept).indexOf(tgt)<0) return {reply:closedMsg(tgt), chips:freeSlots(), mode:'time'};
             var lab=(tgt===nowd.getDay()&&!isTom&&!isAft)?t.dayToday:(isTom?t.dayTomorrow:(isAft?(t.dayAfter||t.dayTomorrow):DAYS[tgt][L]));
             var fs=freeSlots(), sel=fs.filter(function(v){return v.indexOf(lab)===0;});
-            if(sel.length){ pending={type:'time', dayHint:lab}; return {reply:fmt(t.thatDaySlots,{day:DAYS[tgt][L],slots:slotsText(sel)}), chips:sel, mode:'time'}; }
+            if(sel.length){ pending={type:'time', dayHint:lab}; return {reply:fmt(t.thatDaySlots,{day:lab,slots:slotsText(sel)}), chips:sel, mode:'time'}; }
             if(!fs.length) return {reply:t.noSlots, chips:[]};
             pending={type:'offer', label:fs[0]};
             return {reply:fmt(t.noTomorrowOffer,{t:fs[0]}), chips:[fs[0]], mode:'time'};
@@ -846,6 +977,11 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
           pending=null; return bookAt(pick);
         }
       }
+      if(pending.type==='cancel'){
+        var rows2=sheet.querySelectorAll('.row:not(.hd)'), hit2=null;
+        for(var r2=0;r2<rows2.length;r2++){ var c2=rows2[r2].querySelector('.t'); if(c2&&x.indexOf(norm2(c2.textContent))>-1){ hit2=c2.textContent; break; } }
+        if(hit2){ pending=null; return {reply:fmt(t.cancelled,{t:hit2}), mode:'cancelled', cancelAt:hit2}; }
+      }
       if(pending.type==='offer'){
         if(isYes){ var offLbl=pending.label; pending=null; return bookAt(offLbl); }
         if(isNo){ pending=null; stage='idle'; return {reply:t.okNo}; }
@@ -858,7 +994,15 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       return {reply:t.confirmed};
     }
     if(has(/طارئ|طوارئ|نزيف|تورم|اسعاف|الم شديد|الم قوي|الم فظيع|الم ما يوقف|emergency|bleeding|swelling|severe pain/)) return {reply:C('emergency')};
-    if(has(/الغاء|الغي|الغوا|cancel/)){
+    if(has(/الغاء|الغي|الغوا|cancel|(^|\s)الغ(\s|$)/)){
+      var allRows=sheet.querySelectorAll('.row:not(.hd)');
+      if(allRows.length>1){
+        var tms=[].map.call(allRows,function(r){return r.querySelector('.t').textContent;});
+        var hit=null;
+        for(var ri=0;ri<tms.length;ri++){ var nn=norm2(tms[ri]); if(x.indexOf(nn)>-1){ hit=tms[ri]; break; } }
+        if(!hit){ pending={type:'cancel'}; return {reply:t.whichCancel, chips:tms}; }
+        return {reply:fmt(t.cancelled,{t:hit}), mode:'cancelled', cancelAt:hit};
+      }
       if(rowIdx>=0){ pending=null; changing=false; return {reply:fmt(t.cancelled,{t:time}), mode:'cancelled'}; }
       return {reply:C('cancel'), chips:[t.chips[2]]};
     }
@@ -872,6 +1016,9 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     /* a doctor, named or by specialty */
     var doctorWord=has(/دكتور|دكتوره|طبيب|doctor|\bdr\b/);
     var priceAboutService=e.docBySpec&&!e.docByName&&wantPrice&&e.service&&!doctorWord;
+    var deptKick=null;
+    for(var dk0=0;dk0<DEPTS.length;dk0++){ if(hasAny(x,DEPTS[dk0].kw)){ deptKick=DEPTS[dk0]; break; } }
+    if(deptKick&&e.service&&e.service.dept!==deptKick.k&&!e.doctor){ e.service=null; }
     var deptHit=null;
     for(var di=0;di<DEPTS.length;di++){ if(hasAny(x,DEPTS[di].kw)){ deptHit=DEPTS[di]; break; } }
     function deptDocLine(k){
@@ -910,12 +1057,26 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     }
     if(has(/تامين|insurance|bupa|بوبا|medgulf|tawuniya|تعاونيه|axa|ملاذ|mednet|bcare|سلامه|الاتحاد/)) return {reply:C('insurance')};
     if(e.day&&curDept&&deptDays(curDept).indexOf(e.day.i)<0) return {reply:closedMsg(e.day.i), chips:freeSlots(), mode:'time'};
+    var dword=dayWord(x);
+    if(!e.day&&dword&&!timeResolve(x)&&!e.service){
+      var noww0=new Date(), tgtD=new Date(noww0.getFullYear(),noww0.getMonth(),noww0.getDate()+dword.off);
+      var wd0=tgtD.getDay();
+      if(curDept&&deptDays(curDept).indexOf(wd0)<0) return {reply:closedMsg(wd0), chips:freeSlots(), mode:'time'};
+      var lab0=DAYS[wd0][L]+' '+tgtD.getDate()+' '+MONTHS[L][tgtD.getMonth()];
+      var pref0=dword.off===0?t.dayToday:(dword.off===1?t.dayTomorrow:(t.dayAfter||t.dayTomorrow));
+      var sel0=freeSlots().filter(function(v){return v.indexOf(pref0)===0;});
+      if(sel0.length){ pending={type:'time', dayHint:pref0}; return {reply:fmt(t.dayAtSlots,{day:lab0,slots:slotsText(sel0)}), chips:sel0, mode:'time'}; }
+      return {reply:fmt(t.dayAtSlots,{day:lab0,slots:t.noSlots}), chips:freeSlots(), mode:'time'};
+    }
     if(e.day&&!timeResolve(x)){
       var noww=new Date(), tgtDate=new Date(noww.getFullYear(),noww.getMonth(),noww.getDate());
-      tgtDate.setDate(tgtDate.getDate()+((e.day.i-tgtDate.getDay()+7)%7));
+      var dlt=(e.day.i-tgtDate.getDay()+7)%7; if(dlt===0&&/الجاي|القادم|next/.test(x)) dlt=7;
+      tgtDate.setDate(tgtDate.getDate()+dlt);
       var dayLab=(tgtDate.getTime()===new Date(noww.getFullYear(),noww.getMonth(),noww.getDate()).getTime())?t.dayToday:DAYS[e.day.i][L];
       var daySlots=freeSlots().filter(function(v){return v.indexOf(dayLab)===0;});
-      if(daySlots.length){ pending={type:'time', dayHint:dayLab}; return {reply:fmt(t.thatDaySlots,{day:DAYS[e.day.i][L],slots:slotsText(daySlots)}), chips:daySlots, mode:'time'}; }
+      var fullD=DAYS[e.day.i][L]+' '+tgtDate.getDate()+' '+MONTHS[L][tgtDate.getMonth()];
+      if(daySlots.length){ pending={type:'time', dayHint:dayLab}; return {reply:fmt(t.dayAtSlots,{day:fullD,slots:slotsText(daySlots)}), chips:daySlots, mode:'time'}; }
+      return {reply:fmt(t.dayAtSlots,{day:fullD,slots:t.noSlots}), chips:freeSlots(), mode:'time'};
     }
     if((e.day||wantHours||has(/متي تفتح|ساعات/))&&!timeResolve(x)) return {reply:C('hours')+' '+(L==='ar'?'نتوقف 20 دقيقة عند كل صلاة.':'We pause 20 minutes at each prayer.')};
     var info=[];
@@ -930,10 +1091,14 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     if(has(/اطباؤكم|اطبائكم|الاطباء|اطباء|دكاتره|دكاترتكم|doctors|who works|your team/)) return {reply:docList(), chips:docChips()};
 
     if(wantPrice){
-      if(has(/نظام|النظام|تاسيس|اشتراك|system|setup|subscription/)) return {reply:t.price};
+      if(curDept){
+        var dsvP=deptServices(curDept);
+        var pl=dsvP.map(function(sv){return sv[L]+' '+money(sv.price);}).join(L==='ar'?'، ':', ');
+        return {reply:fmt(t.deptPrices,{d:deptName(curDept),list:pl}), chips:dsvP.map(function(sv){return sv[L];})};
+      }
       var rest=x.replace(/كم|بكم|بكام|سعر|اسعار|السعر|الاسعار|تكلفه|تكلفة|هو|هي|عن|في|price|cost|how much|the|of|is|a|for/g,'').replace(/\s+/g,' ').trim();
       if(rest.length>2) return {reply:t.unknownSvc, chips:[t.chips[2]]};
-      return {reply:t.price};
+      return {reply:t.askDeptPrice, chips:DEPTS.map(function(v){return v[L];})};
     }
     if(has(/خدمات|الخدمات|وش تقدمون|services|treatments|what do you offer/)) return {reply:svcList()};
     if(has(/وش يسوي|وش تسوي|وش تسوون|ايش يسوي|وش يعمل|ايش يعمل|وش الفكره|وش هذا|ايش هذا|كيف يشتغل|كيف يعمل|اشرح|ماذا يفعل|what does|what is it|how does it work|features|what do you do/)) return {reply:t.what};
@@ -946,6 +1111,40 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       if(pendingTime){ var pt=pendingTime; pendingTime=null; return bookAt(pt); }
       pending={type:'time'};
       return {reply:askTimeMsg(), chips:freeSlots(), mode:'time'};
+    }
+
+    var rawT=String(text||'').replace(/[٠-٩]/g,function(c){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c));}).replace(/[۰-۹]/g,function(c){return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c));});
+    var dtf=(/^\s*\d{1,2}\s*$/.test(x))?null:((/\d{1,2}\s*\/\s*\d{1,2}/.test(rawT)&&!monthFind(x))?{ask:true}:dateFind(x));
+    if(dtf&&dtf.ask) return {reply:t.askDate, chips:freeSlots(), mode:'time'};
+    if(dtf&&(dtf.past||(dtf.date.getTime()===new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()).getTime()&&false))){
+      return {reply:t.datePast, chips:freeSlots(), mode:'time'};
+    }
+    if(dtf&&!e.doctor){
+      var wdd=dtf.date.getDay();
+      if(curDept&&deptDays(curDept).indexOf(wdd)<0) return {reply:closedMsg(wdd), chips:freeSlots(), mode:'time'};
+      var hm2=parseHM(x);
+      var op2=deptOpen(curDept);
+      if(hm2){
+        if(hm2.h<op2[0]||hm2.h>=op2[1]){
+          var ds2=freeSlots().filter(function(v){return v.indexOf(dtf.label)===0;});
+          return {reply:fmt(t.outsideHours,{d:curDept?deptName(curDept):(L==='ar'?'العيادة':'the clinic'),from:h12(op2[0]*60),to:h12(op2[1]*60)}), chips:ds2.length?ds2:freeSlots(), mode:'time'};
+        }
+        var lbl2=dtf.label+' '+h12(hm2.h*60+hm2.mi);
+        if(taken.indexOf(lbl2)>-1) return {reply:fmt(t.takenSlot,{t:lbl2,slots:slotsText(freeSlots())}), chips:freeSlots(), mode:'time'};
+        if(changing&&rowIdx>=0){ changing=false; time=lbl2; setTime(lbl2); setStatus('st_changed','b'); return {reply:fmt(t.changed,{t:lbl2}), mode:'changed'}; }
+        if(!service){ pendingTime=lbl2; return {reply:t.askService, chips:askSvcChips(), mode:'service'}; }
+        return bookAt(lbl2);
+      }
+      var full=DAYS[wdd][L]+' '+dtf.date.getDate()+' '+MONTHS[L][dtf.date.getMonth()];
+      var ds3=freeSlots().filter(function(v){return v.indexOf(dtf.label)===0;});
+      if(ds3.length){ pending={type:'time', dayHint:dtf.label}; return {reply:fmt(t.dayAtSlots,{day:full,slots:slotsText(ds3)}), chips:ds3, mode:'time'}; }
+      return {reply:fmt(t.dayAtSlots,{day:full,slots:t.noSlots}), chips:freeSlots(), mode:'time'};
+    }
+    if(/^(\d{1,2})$/.test(x)&&(stage==='time'||rowIdx>=0||pending)){
+      var bn=parseInt(x,10), fbn=freeSlots();
+      var hits=fbn.filter(function(v){ var mm=v.match(/(\d{1,2}):(\d{2})/); return mm&&parseInt(mm[1],10)%12===bn%12; });
+      if(hits.length){ pending={type:'offer', label:hits[0]}; return {reply:fmt(t.confirmHour,{t:hits[0]}), chips:hits, mode:'time'}; }
+      return {reply:fmt(t.unavailable,{t:bn+':00',slots:slotsText(fbn)}), chips:fbn, mode:'time'};
     }
     var tr=timeResolve(x);
     if(tr){
@@ -971,14 +1170,20 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   function route(text){
     var r=routeRaw(text);
     var key=r.reply+'|'+stage+'|'+service;
+    if(r.reply===t.askDate||r.reply===t.datePast){ lastReply=r.reply; lastKey=key; return r; }
     if(lastKey && key===lastKey){
       repeatN++;
       if(repeatN>=1){
         var f=freeSlots();
-        r.reply = L==='ar'
-          ? 'خلّنا نختصر: الأوقات المتاحة الآن '+slotsText(f)+'. اضغط وقتاً من الأزرار، أو اكتبه مثل ٧:٣٠ ص.'
-          : 'Let us keep it simple: the open times are '+slotsText(f)+'. Tap one below, or type it like 7:30 am.';
-        r.chips=f; r.mode='time'; repeatN=0;
+        var alt = L==='ar'
+          ? ['خلّنا نختصر: الأوقات المتاحة الآن '+slotsText(f)+'. اضغط وقتاً من الأزرار، أو اكتبه مثل ٧:٣٠ ص.',
+             'أحتاج منك وقتاً محدداً من دول: '+slotsText(f)+'. أي واحد يناسبك؟',
+             'ممكن تختار من الأزرار تحت: '+slotsText(f)+'.']
+          : ['Let us keep it simple: the open times are '+slotsText(f)+'. Tap one below, or type it like 7:30 am.',
+             'I need one of these times: '+slotsText(f)+'. Which one?',
+             'Pick one from the buttons below: '+slotsText(f)+'.'];
+        r.reply = alt[repeatN%alt.length];
+        r.chips=f; r.mode='time'; repeatN++;
       }
     } else { repeatN=0; }
     lastReply=r.reply; lastKey=key;
@@ -992,7 +1197,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     var r=route(text);
     bot(r.reply);
     if(r.chips){ setTimeout(function(){ setChips(r.chips); }, 700); }
-    if(r.mode==='cancelled'){ cancelRow(); setTimeout(function(){ beat('✓',t.beatCancel,t.beatCancelB,false); },700); }
+    if(r.mode==='cancelled'){ cancelRow(r.cancelAt); setTimeout(function(){ beat('✓',t.beatCancel,t.beatCancelB,false); },700); }
     if(r.mode==='booked'){
       var mySeq=++bookSeq;
       if(r.rule==='now'){
@@ -1007,7 +1212,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
           jump(r.rule==='2'?t.jump2:t.jump);
           bubble(fmt(t.remind,{t:time})+'<small>'+stamp()+'</small>','in');
           setStatus('st_reminded','b');
-          beat('02',t.beatRemind,t.beatRemindB,false);
+          beat('02',t.beatRemind,(r.rule==='2'?t.beatRemindB2:t.beatRemindB),false);
           setChips(['1']);
         }, 2600);
       }
@@ -1046,12 +1251,6 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   langBtn.addEventListener('click',function(){
     L=(L==='ar')?'en':'ar';
     applyLang();
-    chat.innerHTML=''; beatsEl.innerHTML=''; sheet.querySelectorAll('.row:not(.hd)').forEach(function(r){r.remove();});
-    sheetM.innerHTML=''; mbeat.classList.remove('on');
-    stage='idle'; service=null; time=null; rowIdx=-1;
-    buildSlots();
-    seedRows();
-    bubble(greetText()+'<small>'+stamp()+'</small>','in');
   });
   var resetBtn=document.getElementById('resetBtn');
   if(resetBtn) resetBtn.addEventListener('click',function(){
@@ -1083,7 +1282,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
         jump();
         bubble(fmt(t.remind,{t:time})+'<small>'+stamp()+'</small>','in');
         setStatus('st_reminded','b');
-        beat('02',t.beatRemind,t.beatRemindB,false);
+        beat('02',t.beatRemind,(r.rule==='2'?t.beatRemindB2:t.beatRemindB),false);
         setChips(['1']);
       }
     });
