@@ -371,7 +371,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       cancelled:'تم إلغاء موعدك {t}. لو تحب وقتاً ثانياً، اكتب «أبغى موعد».',
       unavailable:'ما عندي {t}. المتاح {slots}. أي وقت يناسبك؟',
       takenSlot:'{t} محجوز. المتاح {slots}.',
-      noSlots:'ما فيه أوقات فاضية غداً. تحب أحجز لك أول موعد بعده؟',
+      noSlots:'ما فيه أوقات فاضية في الأيام القريبة. أقدر أفتح لك يوماً أبعد لو تحب.', noTomorrowOffer:'مفيش أوقات فاضية غداً. أقرب وقت متاح {t}. أحجزه لك؟', nearestOffer:'أقرب وقت متاح {t}. أحجزه لك؟', dayAfter:'بعد غداً',
       okNo:'تمام. تحب أساعدك في شيء ثاني؟', deptIntro:'قسم {d}. الخدمات والأسعار: {list}. اختر الخدمة لتحجز.', deptPick:'أي قسم يناسبك؟', bookOffer:'تحب أحجز لك عند {d}؟', tomorrowOk:'تمام، بكرة. أي وقت يناسبك؟',
       offer:'أقدر أحجز لك الحين إذا تحب.', notThatDay:'{d} ما يداوم {day}. أقرب يوم له {next}.', thatDay:'{d} يداوم {day}، من {h}.',
       beatCancel:'أُلغي الحجز', beatCancelB:'الصف اختفى من الجدول.',
@@ -411,7 +411,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       cancelled:'Your {t} appointment is cancelled. If you want another time, type "book me".',
       unavailable:'I do not have {t}. I have {slots}. Which suits you?',
       takenSlot:'{t} is taken. I have {slots}.',
-      noSlots:'Nothing free tomorrow. Shall I book you the first opening after that?',
+      noSlots:'Nothing free in the next few days. I can open a later day if you like.', noTomorrowOffer:'Nothing free tomorrow. The nearest opening is {t}. Shall I book it?', nearestOffer:'The nearest opening is {t}. Shall I book it?', dayAfter:'the day after tomorrow',
       okNo:'Fine. Anything else I can help with?', deptIntro:'{d}. Services and prices: {list}. Pick a service to book.', deptPick:'Which department do you need?', bookOffer:'Shall I book you with {d}?', tomorrowOk:'Tomorrow it is. Which time suits you?',
       offer:'I can book you now if you like.', notThatDay:'{d} is not in on {day}. The nearest day is {next}.', thatDay:'{d} is in on {day}, {h}.',
       beatCancel:'Booking cancelled', beatCancelB:'The row is gone from the sheet.',
@@ -684,16 +684,20 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   function buildSlots(){
     SLOTS=[];
     var now=new Date();
-    [1.5,5,8,26,30].forEach(function(off){
+    function dayDiff(a,b){ return Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/86400000); }
+    [1.5,5,8,26,30,50,54,74,78].forEach(function(off){
       var dt=new Date(now.getTime()+off*3600000);
       dt.setMinutes(dt.getMinutes()<30?0:30,0,0);
-      SLOTS.push({at:dt, d:(dt.getDate()===now.getDate()&&dt.getMonth()===now.getMonth())?0:1});
+      SLOTS.push({at:dt, d:dayDiff(now,dt)});
     });
+    var seen={};
+    SLOTS=SLOTS.filter(function(sl){ var lb=slotLabel(sl); if(seen[lb]) return false; seen[lb]=1; return true; });
   }
   function slotLabel(sl){
     var h=sl.at.getHours(), m=sl.at.getMinutes();
     var ap=(h>=12)?'م':'ص', hh=h%12||12;
-    return (sl.d===0?t.dayToday:t.dayTomorrow)+' '+hh+':'+(m<10?'0':'')+m+' '+ap;
+    var dd=sl.d===0?t.dayToday:(sl.d===1?t.dayTomorrow:(t.dayAfter||t.dayTomorrow));
+    return dd+' '+hh+':'+(m<10?'0':'')+m+' '+ap;
   }
   function allLabels(){ return SLOTS.map(slotLabel); }
   function freeSlots(){ return allLabels().filter(function(v){return taken.indexOf(v)===-1;}); }
@@ -790,7 +794,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     var wantHours=has(/دوام|مواعيد|متي|امتي|ساعات|وقت العمل|hours|open|closing|close|schedule/);
     var wantAvail=has(/موجود|متاح|اليوم|بكره|بكره|available|in today|working today|دوامه|دوامها/);
 
-    var isYes=/^(ايوه|ايوا|ايه|تمام|تم|يلا|يلاه|اوك|اوكي|اوكيه|ok|okay|yes|yep|اكيد|موافق|ابشر)$/.test(x);
+    var isYes=/^(ايوه|ايوا|ايه|تمام|تم|ماشي|طيب|يلا|يلاه|يالله|احجز|احجزي|احجزه|احجزلي|اوك|اوكي|اوكيه|ok|okay|yes|yep|اكيد|موافق|ابشر|sure)$/.test(x);
     var isNo=/^(لا|لاء|بعدين|مو الحين|مب الحين|no|nope|later|not now)$/.test(x);
     if(pending){
       if(pending.type==='doctor-book'){
@@ -800,8 +804,27 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       }
       if(pending.type==='time'){
         if(isNo){ pending=null; stage='idle'; return {reply:t.okNo}; }
-        if(has(/بكره|غدا|tomorrow/)&&!timeResolve(x)) return {reply:t.tomorrowOk, chips:freeSlots(), mode:'time'};
-        if(isYes) return {reply:askTimeMsg(), chips:freeSlots(), mode:'time'};
+        if(has(/بكره|غدا|tomorrow/)&&!timeResolve(x)){
+          var fs=freeSlots();
+          var tom=fs.filter(function(v){return v.indexOf(t.dayTomorrow)===0;});
+          if(tom.length){ pending={type:'time', dayHint:1}; return {reply:t.tomorrowOk, chips:tom, mode:'time'}; }
+          if(!fs.length) return {reply:t.noSlots, chips:[]};
+          pending={type:'offer', label:fs[0]};
+          return {reply:fmt(t.noTomorrowOffer,{t:fs[0]}), chips:[fs[0]], mode:'time'};
+        }
+        if(isYes){
+          var f2=freeSlots();
+          if(!f2.length) return {reply:t.noSlots, chips:[]};
+          var dayLbl=pending.dayHint===1?t.dayTomorrow:(pending.dayHint===0?t.dayToday:null);
+          var want=dayLbl?f2.filter(function(v){return v.indexOf(dayLbl)===0;}):[];
+          if(dayLbl&&want.length){ pending=null; return bookAt(want[0]); }
+          pending={type:'offer', label:f2[0]};
+          return {reply:fmt(t.nearestOffer,{t:f2[0]}), chips:[f2[0]], mode:'time'};
+        }
+      }
+      if(pending.type==='offer'){
+        if(isYes){ var offLbl=pending.label; pending=null; return bookAt(offLbl); }
+        if(isNo){ pending=null; stage='idle'; return {reply:t.okNo}; }
       }
     }
 
@@ -908,10 +931,11 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     return {reply:t.fallback, chips:[t.chips[2]]};
   }
 
-  var repeatN=0;
+  var repeatN=0, lastKey=null;
   function route(text){
     var r=routeRaw(text);
-    if(lastReply && r.reply===lastReply){
+    var key=r.reply+'|'+stage+'|'+service;
+    if(lastKey && key===lastKey){
       repeatN++;
       if(repeatN>=1){
         var f=freeSlots();
@@ -921,7 +945,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
         r.chips=f; r.mode='time'; repeatN=0;
       }
     } else { repeatN=0; }
-    lastReply=r.reply;
+    lastReply=r.reply; lastKey=key;
     return r;
   }
 
