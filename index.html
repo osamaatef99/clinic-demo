@@ -816,9 +816,8 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
           if(!f2.length) return {reply:t.noSlots, chips:[]};
           var dayLbl=pending.dayHint===1?t.dayTomorrow:(pending.dayHint===0?t.dayToday:null);
           var want=dayLbl?f2.filter(function(v){return v.indexOf(dayLbl)===0;}):[];
-          if(dayLbl&&want.length){ pending=null; return bookAt(want[0]); }
-          pending={type:'offer', label:f2[0]};
-          return {reply:fmt(t.nearestOffer,{t:f2[0]}), chips:[f2[0]], mode:'time'};
+          var pick=(dayLbl&&want.length)?want[0]:f2[0];
+          pending=null; return bookAt(pick);
         }
       }
       if(pending.type==='offer'){
