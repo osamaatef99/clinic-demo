@@ -371,7 +371,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       cancelled:'تم إلغاء موعدك {t}. لو تحب وقتاً ثانياً، اكتب «أبغى موعد».',
       unavailable:'ما عندي {t}. المتاح {slots}. أي وقت يناسبك؟',
       takenSlot:'{t} محجوز. المتاح {slots}.',
-      noSlots:'ما فيه أوقات فاضية في الأيام القريبة. أقدر أفتح لك يوماً أبعد لو تحب.', noTomorrowOffer:'مفيش أوقات فاضية غداً. أقرب وقت متاح {t}. أحجزه لك؟', nearestOffer:'أقرب وقت متاح {t}. أحجزه لك؟', dayAfter:'بعد غداً', deptClosed:'قسم {d} مقفول يوم {day}. أقرب يوم شغال {next}، من {from} إلى {to}.',
+      noSlots:'ما فيه أوقات فاضية في الأيام القريبة. أقدر أفتح لك يوماً أبعد لو تحب.', noTomorrowOffer:'مفيش أوقات فاضية غداً. أقرب وقت متاح {t}. أحجزه لك؟', nearestOffer:'أقرب وقت متاح {t}. أحجزه لك؟', dayAfter:'بعد غداً', deptClosed:'قسم {d} مقفول يوم {day}. أقرب يوم شغال {next}، من {from} إلى {to}.', thatDaySlots:'{day}: {slots}. أي وقت يناسبك؟',
       okNo:'تمام. تحب أساعدك في شيء ثاني؟', deptIntro:'قسم {d}. الخدمات والأسعار: {list}. اختر الخدمة لتحجز.', deptPick:'أي قسم يناسبك؟', bookOffer:'تحب أحجز لك عند {d}؟', tomorrowOk:'تمام. دي الأوقات المتاحة:',
       offer:'أقدر أحجز لك الحين إذا تحب.', notThatDay:'{d} ما يداوم {day}. أقرب يوم له {next}.', thatDay:'{d} يداوم {day}، من {h}.',
       beatCancel:'أُلغي الحجز', beatCancelB:'الصف اختفى من الجدول.',
@@ -411,7 +411,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       cancelled:'Your {t} appointment is cancelled. If you want another time, type "book me".',
       unavailable:'I do not have {t}. I have {slots}. Which suits you?',
       takenSlot:'{t} is taken. I have {slots}.',
-      noSlots:'Nothing free in the next few days. I can open a later day if you like.', noTomorrowOffer:'Nothing free tomorrow. The nearest opening is {t}. Shall I book it?', nearestOffer:'The nearest opening is {t}. Shall I book it?', dayAfter:'the day after tomorrow', deptClosed:'{d} is closed on {day}. The nearest working day is {next}, {from} to {to}.',
+      noSlots:'Nothing free in the next few days. I can open a later day if you like.', noTomorrowOffer:'Nothing free tomorrow. The nearest opening is {t}. Shall I book it?', nearestOffer:'The nearest opening is {t}. Shall I book it?', dayAfter:'the day after tomorrow', deptClosed:'{d} is closed on {day}. The nearest working day is {next}, {from} to {to}.', thatDaySlots:'{day}: {slots}. Which suits you?',
       okNo:'Fine. Anything else I can help with?', deptIntro:'{d}. Services and prices: {list}. Pick a service to book.', deptPick:'Which department do you need?', bookOffer:'Shall I book you with {d}?', tomorrowOk:'Sure. These are the open times:',
       offer:'I can book you now if you like.', notThatDay:'{d} is not in on {day}. The nearest day is {next}.', thatDay:'{d} is in on {day}, {h}.',
       beatCancel:'Booking cancelled', beatCancelB:'The row is gone from the sheet.',
@@ -569,10 +569,13 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   var SPEC_ORDER=['ortho','peds','skin','dental'];
   var INSURERS=[{k:['بوبا','bupa'],ar:'بوبا',en:'Bupa'},{k:['تعاونيه','tawuniya','تعاونية'],ar:'تَعاوُنية',en:'Tawuniya'},{k:['ميدغلف','medgulf'],ar:'ميدغلف',en:'MedGulf'}];
   var DAYS=[{ar:'الأحد',en:'Sunday',i:0},{ar:'الاثنين',en:'Monday',i:1},{ar:'الثلاثاء',en:'Tuesday',i:2},{ar:'الأربعاء',en:'Wednesday',i:3},{ar:'الخميس',en:'Thursday',i:4},{ar:'الجمعة',en:'Friday',i:5},{ar:'السبت',en:'Saturday',i:6}];
+  var DAYALIAS={0:['الاحد','احد','sun'],1:['الاثنين','الاتنين','اثنين','mon'],2:['الثلاثاء','الثلاثا','الثلاث','tue'],3:['الاربعاء','الاربعا','الاربع','tue2','wed'],4:['الخميس','خميس','thu'],5:['الجمعه','الجمعة','جمعه','fri'],6:['السبت','سبت','sat']};
   function dayFind(x){
     for(var i=0;i<DAYS.length;i++){
       var d=DAYS[i], nm=norm2(d.ar), en=d.en.toLowerCase();
       if(x.indexOf(nm)>-1||x.indexOf(en)>-1) return d;
+      var al=DAYALIAS[i]||[];
+      for(var j=0;j<al.length;j++){ if(al[j]&&x.indexOf(norm2(al[j]))>-1) return d; }
       if(new RegExp('\\b'+en.slice(0,3)+'\\b').test(x)) return d;
     }
     return null;
@@ -696,15 +699,15 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     SLOTS=[];
     var days=deptDays(curDept), open=deptOpen(curDept);
     var now=new Date();
-    var horizon=curDept?14:14;
-    for(var add=0; add<horizon && SLOTS.length<8; add++){
+    var horizon=7;
+    for(var add=0; add<horizon; add++){
       var base=new Date(now.getFullYear(),now.getMonth(),now.getDate()+add);
       if(days.indexOf(base.getDay())<0) continue;
-      for(var mins=open[0]*60; mins+30<=open[1]*60; mins+=30){
+      var perDay=0;
+      for(var mins=open[0]*60; mins+30<=open[1]*60 && perDay<3; mins+=30){
         var dt=new Date(base.getFullYear(),base.getMonth(),base.getDate(),0,mins,0,0);
         if(dt.getTime()<now.getTime()+45*60000) continue;
-        SLOTS.push({at:dt, d:add});
-        if(SLOTS.length>=8) break;
+        SLOTS.push({at:dt, d:add}); perDay++;
       }
     }
   }
@@ -760,6 +763,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       if(n>=4&&n<=9) return {label:n+':00', pretty:n+':00 م', other:true};
     }
     var wantD=/غدا|بكره|بكرا|tomorrow/.test(x)?1:(/اليوم|today/.test(x)?0:null);
+    var dfw=dayFind(x), wHint=dfw?DAYS[dfw.i][L]:null;
     var half=/ونص|ونصف|و نص/.test(x);
     var h=null,mi=null;
     var m=x.match(/(\d{1,2})(?::(\d{2}))?/);
@@ -779,6 +783,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     if(am&&h===12) h=0;
     for(var i=0;i<slots.length;i++){
       if(slots[i].h%12!==h%12||slots[i].m!==mi) continue;
+      if(wHint&&slots[i].label.indexOf(wHint)!==0) continue;
       if(wantD!==null&&SLOTS[i]&&SLOTS[i].d!==wantD) continue;
       return {label:slots[i].label};
     }
@@ -824,7 +829,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
             if(deptDays(curDept).indexOf(tgt)<0) return {reply:closedMsg(tgt), chips:freeSlots(), mode:'time'};
             var lab=(tgt===nowd.getDay()&&!isTom&&!isAft)?t.dayToday:(isTom?t.dayTomorrow:(isAft?(t.dayAfter||t.dayTomorrow):DAYS[tgt][L]));
             var fs=freeSlots(), sel=fs.filter(function(v){return v.indexOf(lab)===0;});
-            if(sel.length){ pending={type:'time', dayHint:lab}; return {reply:t.tomorrowOk, chips:sel, mode:'time'}; }
+            if(sel.length){ pending={type:'time', dayHint:lab}; return {reply:fmt(t.thatDaySlots,{day:DAYS[tgt][L],slots:slotsText(sel)}), chips:sel, mode:'time'}; }
             if(!fs.length) return {reply:t.noSlots, chips:[]};
             pending={type:'offer', label:fs[0]};
             return {reply:fmt(t.noTomorrowOffer,{t:fs[0]}), chips:[fs[0]], mode:'time'};
@@ -903,6 +908,13 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     }
     if(has(/تامين|insurance|bupa|بوبا|medgulf|tawuniya|تعاونيه|axa|ملاذ|mednet|bcare|سلامه|الاتحاد/)) return {reply:C('insurance')};
     if(e.day&&curDept&&deptDays(curDept).indexOf(e.day.i)<0) return {reply:closedMsg(e.day.i), chips:freeSlots(), mode:'time'};
+    if(e.day&&!timeResolve(x)){
+      var noww=new Date(), tgtDate=new Date(noww.getFullYear(),noww.getMonth(),noww.getDate());
+      tgtDate.setDate(tgtDate.getDate()+((e.day.i-tgtDate.getDay()+7)%7));
+      var dayLab=(tgtDate.getTime()===new Date(noww.getFullYear(),noww.getMonth(),noww.getDate()).getTime())?t.dayToday:DAYS[e.day.i][L];
+      var daySlots=freeSlots().filter(function(v){return v.indexOf(dayLab)===0;});
+      if(daySlots.length){ pending={type:'time', dayHint:dayLab}; return {reply:fmt(t.thatDaySlots,{day:DAYS[e.day.i][L],slots:slotsText(daySlots)}), chips:daySlots, mode:'time'}; }
+    }
     if((e.day||wantHours||has(/متي تفتح|ساعات/))&&!timeResolve(x)) return {reply:C('hours')+' '+(L==='ar'?'نتوقف 20 دقيقة عند كل صلاة.':'We pause 20 minutes at each prayer.')};
     var info=[];
     if(has(/صلا|prayer|pray/)) info.push(C('prayer'));
