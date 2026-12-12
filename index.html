@@ -596,7 +596,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     var d=deptByKey(k); if(!d) return;
     var svcs=deptServices(k);
     var list=svcs.map(function(sv){return sv[L]+' '+money(sv.price);}).join(L==='ar'?'، ':', ');
-    pending=null; changing=false;
+    pending=null; changing=false; curDept=k;
     bot(fmt(t.deptIntro,{d:d[L],list:list}));
     setTimeout(function(){ setChips(svcs.map(function(sv){return sv[L];})); },700);
   }
@@ -680,6 +680,8 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
   }
 
   var taken=[];
+  var curDept=null;
+  function askSvcChips(){ if(curDept){ var l=deptServices(curDept).map(function(sv){return sv[L];}); if(l.length) return l; } return t.services; }
   var SLOTS=[];
   function buildSlots(){
     SLOTS=[];
@@ -720,12 +722,9 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     [].forEach.call(rows,function(r){r.remove();});
     sheetM.innerHTML='';
     if(emptyEl){emptyEl.remove();emptyEl=null;}
-    addRow(allLabels()[1], t.services[0]);
-    var last=sheet.querySelectorAll('.row:not(.hd)');
-    var st=last.length?last[last.length-1].querySelector('.st'):null;
-    if(st){ st.className='st c'; st.textContent=t.st_confirmed; }
-    var mM=sheetM.querySelectorAll('.row:not(.hd)');
-    if(mM.length){ var st2=mM[mM.length-1].querySelector('.st'); if(st2){ st2.className='st c'; st2.textContent=t.st_confirmed; } }
+    var last=[];
+
+    if(!sheet.querySelector('.row:not(.hd)') && !sheetM.querySelector('.row:not(.hd)')){ sheetM.innerHTML=''; }
     mbeat.classList.remove('on');
     rowIdx=-1; stage='idle'; service=null; time=null;
   }
@@ -856,6 +855,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       return list.map(function(v){return v[L].name;}).join(L==='ar'?' و':' and ')+'. ';
     }
     function deptAnswer(dh){
+      curDept=dh.k;
       var dsv=deptServices(dh.k);
       var dl=dsv.map(function(sv){return sv[L]+' '+money(sv.price);}).join(L==='ar'?'، ':', ');
       return {reply:deptDocLine(dh.k)+fmt(t.deptIntro,{d:dh[L],list:dl}), chips:dsv.map(function(sv){return sv[L];})};
@@ -905,7 +905,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     if(has(/خدمات|الخدمات|وش تقدمون|services|treatments|what do you offer/)) return {reply:svcList()};
     if(has(/وش يسوي|وش تسوي|وش تسوون|ايش يسوي|وش يعمل|ايش يعمل|وش الفكره|وش هذا|ايش هذا|كيف يشتغل|كيف يعمل|اشرح|ماذا يفعل|what does|what is it|how does it work|features|what do you do/)) return {reply:t.what};
 
-    if(wantBook) return {reply:t.askService, chips:t.services, mode:'service'};
+    if(wantBook) return {reply:t.askService, chips:askSvcChips(), mode:'service'};
 
     var svcPick=t.services.filter(function(v){return norm2(v)===x;})[0];
     if(stage==='service'||svcPick){
@@ -919,7 +919,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       if(tr.other) return {reply:fmt(t.unavailable,{t:tr.pretty||tr.label,slots:slotsText(freeSlots())}), chips:freeSlots(), mode:'time'};
       if(taken.indexOf(tr.label)>-1) return {reply:fmt(t.takenSlot,{t:tr.label,slots:slotsText(freeSlots())}), chips:freeSlots(), mode:'time'};
       if(changing&&rowIdx>=0){ changing=false; time=tr.label; setTime(tr.label); setStatus('st_changed','b'); return {reply:fmt(t.changed,{t:tr.label}), mode:'changed'}; }
-      if(!service){ pendingTime=tr.label; return {reply:t.askService, chips:t.services, mode:'service'}; }
+      if(!service){ pendingTime=tr.label; return {reply:t.askService, chips:askSvcChips(), mode:'service'}; }
       return bookAt(tr.label);
     }
     if(pending){
@@ -927,7 +927,10 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       if(pending.type==='doctor-book') return {reply:fmt(t.bookOffer,{d:pending.doctor[L].name}), chips:[t.chips[2]]};
     }
     if(isNo) return {reply:t.okNo};
-    if(isYes) return {reply:t.askService, chips:t.services, mode:'service'};
+    if(isYes){
+      if(service){ var fz=freeSlots(); if(fz.length) return bookAt(fz[0]); }
+      return {reply:t.askService, chips:askSvcChips(), mode:'service'};
+    }
     return {reply:t.fallback, chips:[t.chips[2]]};
   }
 
