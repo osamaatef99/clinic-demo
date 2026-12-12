@@ -369,7 +369,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       fallback:'هذا خارج المعلومات المتاحة لي. أقدر أحجز لك موعد وتناقشه مع الدكتور مباشرة، أو رقم العيادة 011 234 5678.',
       noBooking:'ما فيه حجز بعد. اكتب «أبغى موعد» ونبدأ.',
       cancelled:'تم إلغاء موعدك {t}. لو تحب وقتاً ثانياً، اكتب «أبغى موعد».',
-      unavailable:'ما عندي {t} غداً. المتاح {slots}. أي وقت يناسبك؟',
+      unavailable:'ما عندي {t}. المتاح {slots}. أي وقت يناسبك؟',
       takenSlot:'{t} محجوز. المتاح {slots}.',
       noSlots:'ما فيه أوقات فاضية غداً. تحب أحجز لك أول موعد بعده؟',
       okNo:'تمام. تحب أساعدك في شيء ثاني؟', deptIntro:'قسم {d}. الخدمات والأسعار: {list}. اختر الخدمة لتحجز.', deptPick:'أي قسم يناسبك؟', bookOffer:'تحب أحجز لك عند {d}؟', tomorrowOk:'تمام، بكرة. أي وقت يناسبك؟',
@@ -409,7 +409,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       fallback:'That one is outside what I have. I can book you an appointment so you can ask the doctor directly, or the clinic number is 011 234 5678.',
       noBooking:'Nothing booked yet. Type "book me" and we start.',
       cancelled:'Your {t} appointment is cancelled. If you want another time, type "book me".',
-      unavailable:'I do not have {t} tomorrow. I have {slots}. Which suits you?',
+      unavailable:'I do not have {t}. I have {slots}. Which suits you?',
       takenSlot:'{t} is taken. I have {slots}.',
       noSlots:'Nothing free tomorrow. Shall I book you the first opening after that?',
       okNo:'Fine. Anything else I can help with?', deptIntro:'{d}. Services and prices: {list}. Pick a service to book.', deptPick:'Which department do you need?', bookOffer:'Shall I book you with {d}?', tomorrowOk:'Tomorrow it is. Which time suits you?',
@@ -733,6 +733,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       return {label:lbl,h:h,m:mi};
     });
   }
+  var NUMWORDS={واحد:1,واحده:1,اثنين:2,اثنتين:2,ثلاثه:3,ثلاث:3,اربعه:4,اربع:4,خمسه:5,خمس:5,سته:6,ست:6,سبعه:7,سبع:7,ثمانيه:8,ثمان:8,تسعه:9,تسع:9,عشره:10,عشر:10};
   function timeResolve(x){
     var slots=timeSlots();
     var bare=x.match(/^(\d{1,2})$/);
@@ -742,21 +743,33 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       if(n>=1&&n<=free.length) return {label:free[n-1]};
       if(n>=4&&n<=9) return {label:n+':00', pretty:n+':00 م', other:true};
     }
-    if(!/\d/.test(x)&&!/ونص|ونصف/.test(x)) return null;
+    var wantD=/غدا|بكره|بكرا|tomorrow/.test(x)?1:(/اليوم|today/.test(x)?0:null);
     var half=/ونص|ونصف|و نص/.test(x);
+    var h=null,mi=null;
     var m=x.match(/(\d{1,2})(?::(\d{2}))?/);
-    if(!m) return null;
-    var h=parseInt(m[1],10), mi=m[2]?parseInt(m[2],10):(half?30:0);
+    if(m){ h=parseInt(m[1],10); mi=m[2]?parseInt(m[2],10):(half?30:0); }
+    else {
+      var toks=x.split(' ');
+      for(var wi=0;wi<toks.length;wi++){
+        if(NUMWORDS[toks[wi]]!==undefined){ h=NUMWORDS[toks[wi]]; mi=half?30:0; break; }
+        if(/^(احد|اثنا|اثني)عشر$/.test(toks[wi])){ h=12; mi=half?30:0; break; }
+        if(/^(احد|اثنا|اثني)$/.test(toks[wi])){ h=11; mi=half?30:0; break; }
+      }
+    }
+    if(h===null) return null;
     var pm=/العصر|الظهر|مساء|المغرب|الليل|\bpm\b|(^|\s)م(\s|$)/.test(x);
-    var am=/صباح|\bam\b|(^|\s)ص(\s|$)/.test(x);
+    var am=/صباح|الصبح|الفجر|\bam\b|(^|\s)ص(\s|$)/.test(x);
     if(pm&&h<12) h+=12;
     if(am&&h===12) h=0;
     for(var i=0;i<slots.length;i++){
-      if(slots[i].h%12===h%12&&slots[i].m===mi) return {label:slots[i].label};
+      if(slots[i].h%12!==h%12||slots[i].m!==mi) continue;
+      if(wantD!==null&&SLOTS[i]&&SLOTS[i].d!==wantD) continue;
+      return {label:slots[i].label};
     }
     var explicit=pm||am||h>12;
     var hh=h%12||12, ap=(h>=12)?'م':'ص';
-    return {label:hh+':'+(mi<10?'0':'')+mi+(explicit?' '+ap:''), other:true};
+    var dayPrefix = wantD===1 ? (L==='ar'?'غداً ':'tomorrow ') : (wantD===0 ? (L==='ar'?'اليوم ':'today ') : '');
+    return {label:dayPrefix+hh+':'+(mi<10?'0':'')+mi+(explicit?' '+ap:''), other:true};
   }
   function bookAt(lbl){
     bookSeq++;
@@ -787,7 +800,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       }
       if(pending.type==='time'){
         if(isNo){ pending=null; stage='idle'; return {reply:t.okNo}; }
-        if(has(/بكره|غدا|tomorrow/)) return {reply:t.tomorrowOk, chips:freeSlots(), mode:'time'};
+        if(has(/بكره|غدا|tomorrow/)&&!timeResolve(x)) return {reply:t.tomorrowOk, chips:freeSlots(), mode:'time'};
         if(isYes) return {reply:askTimeMsg(), chips:freeSlots(), mode:'time'};
       }
     }
@@ -848,7 +861,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       return {reply:fmt(L==='ar'?'نقبل {list}. تأمينك {ins} مقبول.':'We accept {list}. Your {ins} cover is accepted.',{list:okList,ins:e.insurer[L]})};
     }
     if(has(/تامين|insurance|bupa|بوبا|medgulf|tawuniya|تعاونيه|axa|ملاذ|mednet|bcare|سلامه|الاتحاد/)) return {reply:C('insurance')};
-    if(e.day||wantHours||has(/متي تفتح|ساعات/)) return {reply:C('hours')+' '+(L==='ar'?'نتوقف 20 دقيقة عند كل صلاة.':'We pause 20 minutes at each prayer.')};
+    if((e.day||wantHours||has(/متي تفتح|ساعات/))&&!timeResolve(x)) return {reply:C('hours')+' '+(L==='ar'?'نتوقف 20 دقيقة عند كل صلاة.':'We pause 20 minutes at each prayer.')};
     var info=[];
     if(has(/صلا|prayer|pray/)) info.push(C('prayer'));
     if(has(/عنوان|موقعكم|فين العياده|فين المكان|خريطه|address|location|where are you|map|directions/))
@@ -895,9 +908,19 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     return {reply:t.fallback, chips:[t.chips[2]]};
   }
 
+  var repeatN=0;
   function route(text){
     var r=routeRaw(text);
-    if(lastReply && r.reply===lastReply) r.reply=r.reply+' '+t.offer;
+    if(lastReply && r.reply===lastReply){
+      repeatN++;
+      if(repeatN>=1){
+        var f=freeSlots();
+        r.reply = L==='ar'
+          ? 'خلّنا نختصر: الأوقات المتاحة الآن '+slotsText(f)+'. اضغط وقتاً من الأزرار، أو اكتبه مثل ٧:٣٠ ص.'
+          : 'Let us keep it simple: the open times are '+slotsText(f)+'. Tap one below, or type it like 7:30 am.';
+        r.chips=f; r.mode='time'; repeatN=0;
+      }
+    } else { repeatN=0; }
     lastReply=r.reply;
     return r;
   }
