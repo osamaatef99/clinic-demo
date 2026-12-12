@@ -958,6 +958,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
         if(!timeResolve(x)){
           var nowd=new Date(), dfx=dayFind(x), isAft=has(/بعد غد|بعد بكره/), isTom=has(/بكره|غدا|tomorrow/)&&!isAft;
           if(dfx||isTom||isAft){
+            if(dfx&&!isTom&&!isAft&&dayNumFind(x)!==null){ var dzp=dateFind(x); if(!dzp||dzp.ask) return {reply:t.askDate, chips:freeSlots(), mode:'time'}; }
             var tgt=isTom?new Date(nowd.getFullYear(),nowd.getMonth(),nowd.getDate()+1).getDay():(isAft?new Date(nowd.getFullYear(),nowd.getMonth(),nowd.getDate()+2).getDay():dfx.i);
             if(deptDays(curDept).indexOf(tgt)<0) return {reply:closedMsg(tgt), chips:freeSlots(), mode:'time'};
             var isNext=/الجاي|القادم|next/.test(x);
