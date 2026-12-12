@@ -43,6 +43,8 @@ h1{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:clamp(1.45rem,3.2v
 .live{margin-inline-start:auto;display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#79b894}
 .live i{width:6px;height:6px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pulse 2.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 7px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.card-h .reset{margin-inline-start:auto;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:.62rem;padding:3px 9px;border-radius:6px;cursor:pointer}
+.card-h .reset:hover{color:var(--ink);border-color:var(--acc)}
 .depts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel-2)}
 .depts button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:.66rem;line-height:1.2;cursor:pointer;transition:border-color .2s,color .2s}
 .depts button .ic{display:flex;align-items:center;justify-content:center;width:22px;height:22px;color:var(--acc)}
@@ -169,7 +171,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
 
     <div class="ops">
       <section class="card sheet-card">
-        <div class="card-h"><b data-i18n="sheetTitle">الجدول المشترك</b><span class="mono" data-i18n="sheetTag">عرض توضيحي</span></div>
+        <div class="card-h"><b data-i18n="sheetTitle">الجدول المشترك</b><span class="mono" data-i18n="sheetTag">عرض توضيحي</span><button class="reset" id="resetBtn" type="button" data-i18n="reset">ابدأ من جديد</button></div>
         <div class="sheet" id="sheet">
           <div class="row hd"><span data-i18n="colTime">الوقت</span><span data-i18n="colService">الخدمة</span><span data-i18n="colStatus">الحالة</span></div>
           <div class="empty" id="empty" data-i18n="empty">لا حجوزات بعد. اكتب رسالة في المحادثة.</div>
@@ -348,7 +350,7 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
       disclaim1:'عرض توضيحي: الردود جاهزة مسبقاً، وليست رقماً حياً. التشغيل الفعلي يحتاج ربط رقم واتساب وتقويم حقيقيين.',
       disclaim2:'Illustrated demo: replies are pre-written, not a live number. Real use needs a WhatsApp number and a calendar connected.',
       clinicName:'عيادة سدرة', clinicStatus:'رقم توضيحي', namedTag:'نموذج توضيحي · الأطباء والأسعار أمثلة', docTitle:'نموذج حجز', live:'يعمل', placeholder:'اكتب رسالتك…', send:'إرسال',
-      sheetTitle:'الجدول المشترك', sheetTag:'عرض توضيحي', sheetTag2:'عرض توضيحي', mbeatTitle:'وصل إلى الجدول',
+      reset:'ابدأ من جديد', sheetTitle:'الجدول المشترك', sheetTag:'عرض توضيحي', sheetTag2:'عرض توضيحي', mbeatTitle:'وصل إلى الجدول',
       colTime:'الوقت', colService:'الخدمة', colStatus:'الحالة', empty:'لا حجوزات بعد. اكتب رسالة في المحادثة.', endTag:'عرض توضيحي',
       langLabel:'EN', dir:'rtl',
       st_booked:'محجوز', st_reminded:'ذُكِّر', st_confirmed:'مؤكد', st_changed:'عُدِّل',
@@ -1049,6 +1051,17 @@ font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
     stage='idle'; service=null; time=null; rowIdx=-1;
     buildSlots();
     seedRows();
+    bubble(greetText()+'<small>'+stamp()+'</small>','in');
+  });
+  var resetBtn=document.getElementById('resetBtn');
+  if(resetBtn) resetBtn.addEventListener('click',function(){
+    chat.innerHTML=''; beatsEl.innerHTML='';
+    sheet.querySelectorAll('.row:not(.hd)').forEach(function(r){r.remove();});
+    sheetM.innerHTML=''; mbeat.classList.remove('on');
+    stage='idle'; service=null; time=null; rowIdx=-1; pending=null; changing=false; curDept=null;
+    taken=[]; lastReply=null; lastKey=null; repeatN=0;
+    if(emptyEl){ emptyEl.remove(); emptyEl=null; }
+    buildSlots(); applyLang();
     bubble(greetText()+'<small>'+stamp()+'</small>','in');
   });
   sendBtn.addEventListener('click',function(){send(inp.value);});
